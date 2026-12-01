@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>감사일기</title>
+<meta name="description" content="하루 하나 이상, 하나님께 드리는 감사를 기록하는 일기">
+<meta name="theme-color" content="#6b4f2a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+<style>
+/* Layout: 머리말 → 오늘의 말씀 → 감사 쓰기(질문 + 분류 + 목록) → 감사 기도 → 기록 현황 + 달력 → 에벤에셀(지난 감사 되새기기) → 백업.
+   양피지 바탕에 촛불 금빛 하나만 강조. */
+:root{
+  --bg:#f7f3ec; --surface:#fffdf9; --sunk:#efe8dc; --line:#e0d6c5;
+  --fg:#2b2419; --muted:#6c604e; --faint:#9a8d79;
+  --gold:#b7791f; --gold-strong:#8f5c12; --gold-soft:#f6e7c8;
+  --l1:#f3dfb4; --l2:#e6bf6f; --l3:#c9923a;
+  --danger:#a8433a;
+  --display:"Gowun Batang","Nanum Myeongjo","AppleMyungjo",serif;
+  --body:"IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#17140f; --surface:#211c15; --sunk:#2b251c; --line:#3a3226;
+  --fg:#efe7da; --muted:#b5a892; --faint:#857a68;
+  --gold:#e3aa4f; --gold-strong:#f0c37a; --gold-soft:#3b2e18;
+  --l1:#4a3a1f; --l2:#8a6a2e; --l3:#d39a42;
+  --danger:#e0857a; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#17140f; --surface:#211c15; --sunk:#2b251c; --line:#3a3226;
+  --fg:#efe7da; --muted:#b5a892; --faint:#857a68;
+  --gold:#e3aa4f; --gold-strong:#f0c37a; --gold-soft:#3b2e18;
+  --l1:#4a3a1f; --l2:#8a6a2e; --l3:#d39a42;
+  --danger:#e0857a; color-scheme:dark}
+
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.65}
+.wrap{max-width:720px;margin:0 auto;padding-block:28px 72px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));
+  display:grid;gap:22px}
+h1,h2,h3{font-family:var(--display);font-weight:700;margin:0;text-wrap:balance}
+h1{font-size:1.7rem;letter-spacing:-.01em}
+h2{font-size:1.15rem}
+p{margin:0}
+.eyebrow{font-size:.74rem;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:grid;gap:14px}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{justify-content:space-between}
+
+header.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.iconbtn{background:none;border:1px solid var(--line);border-radius:999px;width:38px;height:38px;display:grid;place-items:center;color:var(--muted)}
+.iconbtn:hover{color:var(--fg);border-color:var(--faint)}
+
+/* 말씀 */
+.verse{background:var(--gold-soft);border:0;position:relative;overflow:hidden}
+.verse blockquote{margin:0;font-family:var(--display);font-size:1.12rem;line-height:1.75}
+.verse cite{font-style:normal;font-size:.85rem;color:var(--gold-strong);font-weight:600}
+
+/* 쓰기 */
+.prompt{font-family:var(--display);font-size:1.05rem}
+.swap{background:none;border:0;color:var(--muted);font-size:.82rem;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+textarea{width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;line-height:1.6}
+textarea:focus{outline:none;border-color:var(--gold)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:5px 12px;font-size:.85rem;color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.primary{background:var(--gold);color:#fff;border:0;border-radius:12px;padding:11px 18px;font-weight:600}
+.primary:disabled{opacity:.45;cursor:default}
+:root[data-theme="dark"] .primary{color:#1a140b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .primary{color:#1a140b}}
+.ghost{background:none;border:1px solid var(--line);border-radius:10px;padding:8px 14px;color:var(--fg)}
+.ghost:hover{border-color:var(--faint)}
+
+.daybar{display:flex;align-items:center;gap:8px}
+.daybar .nav{background:none;border:0;color:var(--muted);font-size:1.1rem;width:32px;height:32px;border-radius:8px}
+.daybar .nav:hover{background:var(--sunk)}
+.daybar .nav:disabled{opacity:.3;cursor:default;background:none}
+.goal{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;padding:4px 10px;border-radius:999px;background:var(--sunk);color:var(--muted)}
+.goal.done{background:var(--gold-soft);color:var(--gold-strong);font-weight:600}
+
+ol.entries{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+ol.entries li{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:start;padding:12px 14px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+.n{font-family:var(--display);color:var(--gold);font-weight:700;min-width:1.2em}
+.etext{white-space:pre-wrap;word-break:break-word}
+.etag{display:inline-block;font-size:.74rem;color:var(--muted);margin-top:4px}
+.del{background:none;border:0;color:var(--faint);padding:2px 4px;font-size:.82rem}
+.del:hover{color:var(--danger)}
+.empty{color:var(--faint);font-size:.9rem;text-align:center;padding:10px 0}
+
+/* 현황 */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.stat{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;display:grid;gap:2px}
+.stat b{font-family:var(--display);font-size:1.5rem;line-height:1.2}
+.stat span{font-size:.78rem;color:var(--muted)}
+
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.cal .dow{text-align:center;font-size:.72rem;color:var(--faint);padding-bottom:2px}
+.cal button{aspect-ratio:1;border:1px solid transparent;border-radius:9px;background:var(--sunk);font-size:.8rem;color:var(--muted);display:grid;place-items:center;padding:0;position:relative}
+.cal button.l1{background:var(--l1);color:var(--fg)}
+.cal button.l2{background:var(--l2);color:var(--fg)}
+.cal button.l3{background:var(--l3);color:#fff}
+.cal button.today{border-color:var(--fg)}
+.cal button.sel{outline:2px solid var(--gold);outline-offset:1px}
+.cal button.future{opacity:.35;cursor:default}
+.cal .blank{visibility:hidden}
+.legend{display:flex;gap:6px;align-items:center;font-size:.75rem;color:var(--faint);justify-content:flex-end}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+
+/* 에벤에셀 */
+.ebenezer blockquote{margin:0;padding-left:14px;border-left:3px solid var(--gold);white-space:pre-wrap;word-break:break-word}
+
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--fg);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.9rem;max-width:calc(100% - 32px);box-shadow:0 6px 20px rgba(0,0,0,.18);transition:opacity .25s;opacity:0;pointer-events:none}
+.toast.show{opacity:1}
+.small{font-size:.82rem}
+footer{text-align:center;color:var(--faint);font-size:.78rem}
+@media (max-width:420px){.stat b{font-size:1.25rem}.card{padding:16px}}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="todayLabel"></div>
+      <h1>감사일기</h1>
+    </div>
+    <button class="iconbtn" id="themeBtn" aria-label="밝게/어둡게 바꾸기" title="밝게/어둡게">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+    </button>
+  </header>
+
+  <section class="card verse" aria-label="오늘의 말씀">
+    <div class="eyebrow" style="color:var(--gold-strong)">오늘의 말씀</div>
+    <blockquote id="verseText"></blockquote>
+    <cite id="verseRef"></cite>
+  </section>
+
+  <section class="card" aria-labelledby="writeTitle">
+    <div class="row between">
+      <div class="daybar">
+        <button class="nav" id="prevDay" aria-label="전날">‹</button>
+        <h2 id="writeTitle">오늘의 감사</h2>
+        <button class="nav" id="nextDay" aria-label="다음날">›</button>
+      </div>
+      <span class="goal" id="goal"></span>
+    </div>
+
+    <div style="display:grid;gap:6px">
+      <p class="prompt" id="prompt"></p>
+      <div><button class="swap" id="swapPrompt">다른 질문 보기</button></div>
+    </div>
+
+    <form id="addForm" style="display:grid;gap:10px">
+      <label for="entry" class="muted small" hidden>감사 내용</label>
+      <textarea id="entry" placeholder="하나님, 오늘 …에 감사합니다." maxlength="1000"></textarea>
+      <div class="chips" id="chips" role="group" aria-label="감사 분류"></div>
+      <div class="row between">
+        <span class="muted small" id="pastHint" hidden>지난 날의 감사도 생각나면 적어 두세요.</span>
+        <span></span>
+        <button class="primary" id="addBtn" type="submit" disabled>감사 올리기</button>
+      </div>
+    </form>
+
+    <ol class="entries" id="entries"></ol>
+  </section>
+
+  <section class="card" aria-labelledby="prayTitle">
+    <div class="row between">
+      <h2 id="prayTitle">감사 기도</h2>
+      <span class="muted small" id="praySaved"></span>
+    </div>
+    <p class="muted small">오늘의 감사를 모아 짧은 기도로 올려 보세요. 쓰는 대로 저장됩니다.</p>
+    <textarea id="prayer" placeholder="좋으신 하나님, 오늘도 …" maxlength="2000"></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="calTitle">
+    <div class="stats">
+      <div class="stat"><b class="num" id="sStreak">0</b><span>연속 감사일</span></div>
+      <div class="stat"><b class="num" id="sMonth">0</b><span>이번 달 감사한 날</span></div>
+      <div class="stat"><b class="num" id="sTotal">0</b><span>모든 감사</span></div>
+    </div>
+    <p class="small muted" id="streakMsg"></p>
+    <div class="row between">
+      <div class="daybar">
+        <button class="nav" id="prevMonth" aria-label="이전 달">‹</button>
+        <h2 id="calTitle"></h2>
+        <button class="nav" id="nextMonth" aria-label="다음 달">›</button>
+      </div>
+      <div class="legend"><span>적음</span><i style="background:var(--l1)"></i><i style="background:var(--l2)"></i><i style="background:var(--l3)"></i><span>많음</span></div>
+    </div>
+    <div class="cal" id="cal"></div>
+  </section>
+
+  <section class="card ebenezer" aria-labelledby="ebTitle">
+    <div>
+      <h2 id="ebTitle">에벤에셀</h2>
+      <p class="muted small">"여호와가 여기까지 우리를 도우셨다" (삼상 7:12) — 지난 감사를 다시 꺼내 봅니다.</p>
+    </div>
+    <div id="ebBody"></div>
+  </section>
+
+  <section class="card" aria-labelledby="bkTitle">
+    <h2 id="bkTitle">백업</h2>
+    <p class="muted small">기록은 이 기기의 브라우저에만 저장됩니다. 휴대폰을 바꾸거나 브라우저 데이터를 지우기 전에 파일로 내보내 두세요.</p>
+    <div class="row">
+      <button class="ghost" id="exportBtn">파일로 내보내기</button>
+      <button class="ghost" id="importBtn">파일 불러오기</button>
+      <input type="file" id="importFile" accept="application/json,.json" hidden>
+    </div>
+  </section>
+
+  <footer>성경 본문: 개역한글</footer>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const KEY = "gratitude-diary-v1";
+
+const VERSES = [
+  ["범사에 감사하라 이것이 그리스도 예수 안에서 너희를 향하신 하나님의 뜻이니라", "데살로니가전서 5:18"],
+  ["여호와께 감사하라 그는 선하시며 그 인자하심이 영원함이로다", "시편 136:1"],
+  ["감사함으로 그 문에 들어가며 찬송함으로 그 궁정에 들어가서 그에게 감사하며 그 이름을 송축할지어다", "시편 100:4"],
+  ["아무 것도 염려하지 말고 다만 모든 일에 기도와 간구로 너희 구할 것을 감사함으로 하나님께 아뢰라", "빌립보서 4:6"],
+  ["그리스도의 평강이 너희 마음을 주장하게 하라 평강을 위하여 너희가 한 몸으로 부르심을 받았나니 너희는 또한 감사하는 자가 되라", "골로새서 3:15"],
+  ["그 안에 뿌리를 박으며 세움을 받아 교훈을 받은 대로 믿음에 굳게 서서 감사함을 넘치게 하라", "골로새서 2:7"],
+  ["내 영혼아 여호와를 송축하며 그 모든 은택을 잊지 말지어다", "시편 103:2"],
+  ["여호와의 자비와 긍휼이 무궁하시므로 우리가 진멸되지 아니함이니이다 이것들이 아침마다 새로우니 주의 성실이 크도소이다", "예레미야애가 3:22-23"],
+  ["각양 좋은 은사와 온전한 선물이 다 위로부터 빛들의 아버지께로서 내려오나니 그는 변함도 없으시고 회전하는 그림자도 없으시니라", "야고보서 1:17"],
+  ["이 날은 여호와의 정하신 것이라 이 날에 우리가 즐거워하고 기뻐하리로다", "시편 118:24"],
+  ["범사에 우리 주 예수 그리스도의 이름으로 항상 아버지 하나님께 감사하며", "에베소서 5:20"],
+  ["말할 수 없는 그의 은사를 인하여 하나님께 감사하노라", "고린도후서 9:15"],
+  ["우리가 알거니와 하나님을 사랑하는 자 곧 그 뜻대로 부르심을 입은 자들에게는 모든 것이 합력하여 선을 이루느니라", "로마서 8:28"],
+  ["여호와는 나의 목자시니 내가 부족함이 없으리로다", "시편 23:1"],
+  ["우리 주 예수 그리스도로 말미암아 우리에게 이김을 주시는 하나님께 감사하노니", "고린도전서 15:57"],
+  ["내가 전심으로 여호와께 감사하오며 주의 모든 기사를 전파하리이다", "시편 9:1"],
+  ["항상 기뻐하라 쉬지 말고 기도하라", "데살로니가전서 5:16-17"],
+  ["여호와가 여기까지 우리를 도우셨다", "사무엘상 7:12"],
+];
+
+const PROMPTS = [
+  "오늘 하나님이 보여 주신 작은 은혜는 무엇이었나요?",
+  "오늘 나를 위해 수고해 준 사람은 누구였나요?",
+  "당연하게 여겼지만 사실은 선물이었던 것은?",
+  "오늘 응답받은 기도가 있었나요? 아주 작은 것이라도요.",
+  "힘든 일 가운데서도 붙잡을 수 있었던 감사는?",
+  "오늘 본 하나님의 창조 세계 — 하늘, 바람, 계절에서 감사한 것은?",
+  "오늘 내 몸이 건강하게 해낸 일 중 감사한 것은?",
+  "오늘 읽거나 들은 말씀 중 마음에 남은 것은?",
+  "오늘 피할 수 있었던 일, 지켜 주신 일이 있었나요?",
+  "가족이나 교회 공동체 안에서 감사한 순간은?",
+  "오늘 먹은 음식, 머문 곳, 입은 옷에 감사해 볼까요?",
+  "누군가에게 사랑을 줄 수 있었던 기회가 있었나요?",
+  "어제보다 조금 자란 내 믿음이나 마음은?",
+  "아직 응답되지 않았지만 믿음으로 미리 감사할 것은?",
+];
+
+const CATS = [
+  ["grace", "은혜"],
+  ["people", "사람"],
+  ["daily", "일상"],
+  ["answer", "기도 응답"],
+  ["trial", "고난 중 감사"],
+  ["creation", "창조 세계"],
+];
+const CAT_LABEL = Object.fromEntries(CATS);
+
+// ---- 저장소 ----
+function load(){
+  try{
+    const raw = localStorage.getItem(KEY);
+    if(raw){
+      const d = JSON.parse(raw);
+      return { entries: Array.isArray(d.entries) ? d.entries : [], prayers: d.prayers && typeof d.prayers === "object" ? d.prayers : {} };
+    }
+  }catch(e){}
+  return { entries: [], prayers: {} };
+}
+let data = load();
+let storageOk = true;
+function save(){
+  try{ localStorage.setItem(KEY, JSON.stringify(data)); storageOk = true; }
+  catch(e){ if(storageOk) toast("이 브라우저에서는 저장이 안 돼요. 파일로 내보내 두세요."); storageOk = false; }
+}
+
+// ---- 날짜 ----
+const pad = n => String(n).padStart(2, "0");
+const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const parse = s => { const [y,m,d] = s.split("-").map(Number); return new Date(y, m-1, d); };
+const addDays = (s, n) => { const d = parse(s); d.setDate(d.getDate()+n); return ymd(d); };
+const today = () => ymd(new Date());
+const DOW = ["일","월","화","수","목","금","토"];
+const pretty = s => { const d = parse(s); return `${d.getMonth()+1}월 ${d.getDate()}일 ${DOW[d.getDay()]}요일`; };
+const dayIndex = s => Math.floor(parse(s).getTime() / 86400000 + 0.5);
+
+// ---- 상태 ----
+let selDay = today();
+let viewMonth = selDay.slice(0, 7);
+let selCat = "grace";
+let promptOffset = 0;
+let ebPick = null;
+
+const $ = id => document.getElementById(id);
+
+function countsByDay(){
+  const m = new Map();
+  for(const e of data.entries) m.set(e.date, (m.get(e.date) || 0) + 1);
+  return m;
+}
+function streak(counts){
+  let d = today();
+  if(!counts.get(d)) d = addDays(d, -1);   // 오늘 아직이면 어제까지 이어진 기록을 센다
+  let n = 0;
+  while(counts.get(d)){ n++; d = addDays(d, -1); }
+  return n;
+}
+
+// ---- 그리기 ----
+function renderHeader(){
+  const t = today();
+  $("todayLabel").textContent = pretty(t);
+  const v = VERSES[((dayIndex(t) % VERSES.length) + VERSES.length) % VERSES.length];
+  $("verseText").textContent = v[0];
+  $("verseRef").textContent = v[1];
+}
+
+function renderPrompt(){
+  const i = (((dayIndex(selDay) + promptOffset) % PROMPTS.length) + PROMPTS.length) % PROMPTS.length;
+  $("prompt").textContent = PROMPTS[i];
+}
+
+function renderChips(){
+  const wrap = $("chips");
+  wrap.innerHTML = "";
+  for(const [k, label] of CATS){
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "chip"; b.textContent = label;
+    b.setAttribute("aria-pressed", String(k === selCat));
+    b.onclick = () => { selCat = k; renderChips(); };
+    wrap.appendChild(b);
+  }
+}
+
+function renderDay(){
+  const t = today();
+  const isToday = selDay === t;
+  $("writeTitle").textContent = isToday ? "오늘의 감사" : pretty(selDay);
+  $("nextDay").disabled = selDay >= t;
+  $("pastHint").hidden = isToday;
+
+  const list = data.entries.filter(e => e.date === selDay).sort((a,b) => a.createdAt - b.createdAt);
+  const goal = $("goal");
+  goal.classList.toggle("done", list.length > 0);
+  goal.textContent = list.length > 0 ? `✓ ${list.length}가지 감사` : (isToday ? "하나 이상 적어 보세요" : "기록 없음");
+
+  const ol = $("entries");
+  ol.innerHTML = "";
+  if(!list.length){
+    const li = document.createElement("li");
+    li.className = "empty"; li.style.display = "block"; li.style.background = "none"; li.style.border = "0";
+    li.textContent = isToday ? "아직 오늘의 감사가 없어요. 작은 것부터 시작해 보세요." : "이 날은 기록이 없어요.";
+    ol.appendChild(li);
+  }
+  list.forEach((e, i) => {
+    const li = document.createElement("li");
+    const n = document.createElement("span"); n.className = "n num"; n.textContent = i + 1;
+    const body = document.createElement("div");
+    const txt = document.createElement("div"); txt.className = "etext"; txt.textContent = e.text;
+    const tag = document.createElement("span"); tag.className = "etag"; tag.textContent = "# " + (CAT_LABEL[e.cat] || "감사");
+    body.append(txt, tag);
+    const del = document.createElement("button"); del.className = "del"; del.textContent = "지우기";
+    del.setAttribute("aria-label", `${i+1}번째 감사 지우기`);
+    del.onclick = () => {
+      if(!confirm("이 감사를 지울까요?")) return;
+      data.entries = data.entries.filter(x => x.id !== e.id);
+      save(); renderAll();
+    };
+    li.append(n, body, del);
+    ol.appendChild(li);
+  });
+
+  $("prayer").value = data.prayers[selDay] || "";
+  $("praySaved").textContent = "";
+}
+
+function renderStats(counts){
+  const t = today();
+  const s = streak(counts);
+  $("sStreak").textContent = s;
+  const ym = t.slice(0, 7);
+  let mDays = 0; for(const [d] of counts) if(d.startsWith(ym)) mDays++;
+  $("sMonth").textContent = mDays;
+  $("sTotal").textContent = data.entries.length;
+  let msg;
+  if(counts.get(t)) msg = s >= 2 ? `${s}일째 감사를 이어 가고 있어요. 주께 영광!` : "오늘의 감사를 드렸어요.";
+  else if(s > 0) msg = `오늘 감사를 적으면 ${s+1}일째로 이어져요.`;
+  else msg = "오늘부터 하루 한 가지씩, 감사를 쌓아 가요.";
+  $("streakMsg").textContent = msg;
+}
+
+function renderCal(counts){
+  const [y, m] = viewMonth.split("-").map(Number);
+  $("calTitle").textContent = `${y}년 ${m}월`;
+  const t = today();
+  $("nextMonth").disabled = viewMonth >= t.slice(0, 7);
+  const cal = $("cal");
+  cal.innerHTML = "";
+  for(const d of DOW){ const h = document.createElement("div"); h.className = "dow"; h.textContent = d; cal.appendChild(h); }
+  const first = new Date(y, m-1, 1).getDay();
+  const days = new Date(y, m, 0).getDate();
+  for(let i = 0; i < first; i++){ const b = document.createElement("div"); b.className = "blank"; cal.appendChild(b); }
+  for(let d = 1; d <= days; d++){
+    const key = `${y}-${pad(m)}-${pad(d)}`;
+    const c = counts.get(key) || 0;
+    const b = document.createElement("button");
+    b.type = "button"; b.textContent = d; b.className = "num";
+    if(c >= 5) b.classList.add("l3"); else if(c >= 3) b.classList.add("l2"); else if(c >= 1) b.classList.add("l1");
+    if(key === t) b.classList.add("today");
+    if(key === selDay) b.classList.add("sel");
+    b.setAttribute("aria-label", `${m}월 ${d}일, 감사 ${c}개`);
+    if(key > t){ b.classList.add("future"); b.disabled = true; }
+    else b.onclick = () => { selDay = key; promptOffset = 0; renderAll(); $("entry").focus({preventScroll:true}); document.querySelector("#writeTitle").scrollIntoView({behavior:"smooth", block:"center"}); };
+    cal.appendChild(b);
+  }
+}
+
+function renderEbenezer(newPick){
+  const body = $("ebBody");
+  body.innerHTML = "";
+  const t = today();
+  const past = data.entries.filter(e => e.date < t);
+  if(!past.length){
+    const p = document.createElement("p"); p.className = "muted small";
+    p.textContent = "감사가 쌓이면 지난날의 감사를 여기서 다시 만나게 돼요.";
+    body.appendChild(p); return;
+  }
+  if(newPick || !ebPick || !past.some(e => e.id === ebPick)){
+    // 1년 전·한 달 전 같은 날의 감사가 있으면 먼저 보여 준다
+    const anniversaries = [addDays(t, -365), addDays(t, -30), addDays(t, -7)];
+    let cand = null;
+    if(!newPick){ for(const d of anniversaries){ cand = past.find(e => e.date === d); if(cand) break; } }
+    if(!cand){
+      const pool = past.length > 1 ? past.filter(e => e.id !== ebPick) : past;
+      cand = pool[Math.floor(Math.random() * pool.length)];
+    }
+    ebPick = cand.id;
+  }
+  const e = past.find(x => x.id === ebPick);
+  const ago = dayIndex(t) - dayIndex(e.date);
+  const when = document.createElement("div"); when.className = "eyebrow";
+  when.textContent = `${pretty(e.date)} · ${ago === 1 ? "어제" : ago + "일 전"}`;
+  const q = document.createElement("blockquote"); q.textContent = e.text;
+  const row = document.createElement("div"); row.className = "row between";
+  const tag = document.createElement("span"); tag.className = "etag"; tag.textContent = "# " + (CAT_LABEL[e.cat] || "감사");
+  const more = document.createElement("button"); more.className = "ghost small"; more.textContent = "다른 감사 보기";
+  more.onclick = () => renderEbenezer(true);
+  more.disabled = past.length < 2;
+  row.append(tag, more);
+  body.append(when, q, row);
+}
+
+function renderAll(){
+  const counts = countsByDay();
+  renderHeader(); renderPrompt(); renderDay(); renderStats(counts); renderCal(counts); renderEbenezer(false);
+}
+
+// ---- 동작 ----
+$("entry").addEventListener("input", () => { $("addBtn").disabled = !$("entry").value.trim(); });
+$("entry").addEventListener("keydown", e => {
+  if(e.key === "Enter" && (e.metaKey || e.ctrlKey)){ e.preventDefault(); $("addForm").requestSubmit(); }
+});
+$("addForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const text = $("entry").value.trim();
+  if(!text) return;
+  const first = !data.entries.some(x => x.date === selDay);
+  data.entries.push({ id: Date.now().toString(36) + Math.random().toString(36).slice(2, 7), date: selDay, text, cat: selCat, createdAt: Date.now() });
+  save();
+  $("entry").value = ""; $("addBtn").disabled = true;
+  promptOffset++;
+  renderAll();
+  toast(first && selDay === today() ? "오늘의 감사를 드렸어요. 하나 더 적어 볼까요?" : "감사가 올라갔어요.");
+});
+$("swapPrompt").onclick = () => { promptOffset++; renderPrompt(); };
+$("prevDay").onclick = () => { selDay = addDays(selDay, -1); viewMonth = selDay.slice(0, 7); promptOffset = 0; renderAll(); };
+$("nextDay").onclick = () => { if(selDay < today()){ selDay = addDays(selDay, 1); viewMonth = selDay.slice(0, 7); promptOffset = 0; renderAll(); } };
+$("prevMonth").onclick = () => { const [y,m] = viewMonth.split("-").map(Number); const d = new Date(y, m-2, 1); viewMonth = `${d.getFullYear()}-${pad(d.getMonth()+1)}`; renderCal(countsByDay()); };
+$("nextMonth").onclick = () => { const [y,m] = viewMonth.split("-").map(Number); const d = new Date(y, m, 1); viewMonth = `${d.getFullYear()}-${pad(d.getMonth()+1)}`; renderCal(countsByDay()); };
+
+let prayTimer;
+$("prayer").addEventListener("input", () => {
+  clearTimeout(prayTimer);
+  prayTimer = setTimeout(() => {
+    const v = $("prayer").value;
+    if(v.trim()) data.prayers[selDay] = v; else delete data.prayers[selDay];
+    save();
+    $("praySaved").textContent = "저장됨";
+  }, 400);
+});
+
+$("exportBtn").onclick = () => {
+  const blob = new Blob([JSON.stringify({ app: "gratitude-diary", version: 1, exportedAt: new Date().toISOString(), ...data }, null, 2)], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `감사일기-${today()}.json`;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+};
+$("importBtn").onclick = () => $("importFile").click();
+$("importFile").addEventListener("change", async e => {
+  const f = e.target.files[0]; e.target.value = "";
+  if(!f) return;
+  try{
+    const d = JSON.parse(await f.text());
+    if(!Array.isArray(d.entries)) throw new Error("bad");
+    const valid = d.entries.filter(x => x && typeof x.text === "string" && /^\d{4}-\d{2}-\d{2}$/.test(x.date));
+    const ids = new Set(data.entries.map(x => x.id));
+    let added = 0;
+    for(const x of valid){
+      const id = x.id || (Date.now().toString(36) + Math.random().toString(36).slice(2, 7));
+      if(ids.has(id)) continue;
+      data.entries.push({ id, date: x.date, text: x.text, cat: CAT_LABEL[x.cat] ? x.cat : "grace", createdAt: Number(x.createdAt) || Date.now() });
+      ids.add(id); added++;
+    }
+    if(d.prayers && typeof d.prayers === "object"){
+      for(const [k, v] of Object.entries(d.prayers)) if(typeof v === "string" && !data.prayers[k]) data.prayers[k] = v;
+    }
+    save(); renderAll();
+    toast(`감사 ${added}개를 불러왔어요.`);
+  }catch(err){ toast("감사일기 백업 파일이 아니에요."); }
+});
+
+// 테마
+function applyTheme(t){ if(t) document.documentElement.setAttribute("data-theme", t); else document.documentElement.removeAttribute("data-theme"); }
+try{ applyTheme(localStorage.getItem(KEY + "-theme")); }catch(e){}
+$("themeBtn").onclick = () => {
+  const cur = document.documentElement.getAttribute("data-theme") || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  const next = cur === "dark" ? "light" : "dark";
+  applyTheme(next);
+  try{ localStorage.setItem(KEY + "-theme", next); }catch(e){}
+};
+
+let toastTimer;
+function toast(msg){
+  const el = $("toast"); el.textContent = msg; el.classList.add("show");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => el.classList.remove("show"), 2400);
+}
+
+// 자정이 지나 다시 열면 오늘로 맞춘다
+let lastToday = today();
+document.addEventListener("visibilitychange", () => {
+  if(document.visibilityState === "visible" && today() !== lastToday){
+    if(selDay === lastToday) selDay = today();
+    lastToday = today(); viewMonth = selDay.slice(0, 7); renderAll();
+  }
+});
+
+renderChips();
+renderAll();
+
+if("serviceWorker" in navigator && location.protocol === "https:"){
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
+</script>
+</body>
+</html>
