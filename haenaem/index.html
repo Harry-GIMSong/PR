@@ -256,6 +256,35 @@ body.kidmode #kid{display:block}
 @keyframes kfall{to{transform:translateY(110vh) rotate(540deg)}}
 .kidbtn{width:100%;margin-top:4px;height:52px;border:0;border-radius:16px;background:#2f8f57;color:#fff;font:400 20px Jua,sans-serif;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.k-card.pop,.k-plus,.k-party i,.k-card .stamp{animation:none}}
+
+/* 3D 그림 + 칭찬 스티커(하얀 테두리로 오려 낸 스티커 모양) */
+.e3{width:1em;height:1em;object-fit:contain;vertical-align:-.16em;-webkit-user-drag:none;user-select:none}
+.stk{display:inline-grid;place-items:center;line-height:1}
+.stk .e3{vertical-align:0;filter:drop-shadow(2px 0 0 #fff) drop-shadow(-2px 0 0 #fff) drop-shadow(0 2px 0 #fff) drop-shadow(0 -2px 0 #fff) drop-shadow(0 3px 3px rgba(60,40,0,.28))}
+.k-card .pic .e3{filter:drop-shadow(0 6px 6px rgba(60,40,0,.18))}
+.k-card.done .pic{opacity:.55}
+.k-card .stamp{background:none!important;box-shadow:none!important;font-size:clamp(46px,7.5vw,68px)!important}
+.k-row i.on,.k-slots i.on{background:#fff4cc}
+.k-slots i.on .stk{transform:rotate(calc(var(--r,0) * 1deg))}
+.k-slots i.on:nth-child(3n) .stk{transform:rotate(-8deg)}.k-slots i.on:nth-child(3n+1) .stk{transform:rotate(6deg)}
+.k-pick button .em{font-size:clamp(44px,8vw,64px)}
+.k-plus{font-size:64px}
+.cd .ds .e3{width:1.15em;height:1.15em}
+
+.rw .gift{background:#fff4e0;font-size:26px}
+.rw-say{display:block;font-size:12px!important;color:var(--g)!important}
+.rw .mini{margin-right:2px}
+.rw-ed{margin-top:10px;background:var(--sub);border-radius:18px;padding:14px;display:grid;gap:10px}
+.rw-ed-top{display:flex;align-items:center;gap:12px}
+.rw-ed-top .big{font-size:56px;line-height:1}
+.rw-ed-top b{display:block}.rw-ed-top span{font-size:13px;color:var(--dim)}
+.rw-pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:6px;max-height:164px;overflow-y:auto;padding:2px}
+.rw-pics button{height:46px;border-radius:12px;border:2px solid transparent;background:light-dark(#fff,#222924);font-size:30px;cursor:pointer;display:grid;place-items:center;padding:0}
+.rw-pics button[aria-checked=true]{border-color:#ffb020;background:#fff4cc}
+.rw-ed label{display:grid;gap:4px;font-size:13.5px;font-weight:700}
+.rw-ed label small{font-weight:400;color:var(--dim);font-size:12px}
+.rw-ed input{height:44px;border-radius:12px;border:1px solid var(--line);background:light-dark(#fff,#222924);color:var(--ink);padding:0 12px;font:16px "Noto Sans KR",sans-serif}
+.rw-ed .primary{height:46px;border-radius:12px;border:0;background:var(--g);color:#fff;font:700 15px "Noto Sans KR",sans-serif;cursor:pointer}
 </style>
 </head>
 <body>
@@ -325,6 +354,11 @@ const PIC = {"컵으로 물 마시기":"🥛","장난감 상자에 넣기":"🧸
   "내일 입을 옷 골라 두기":"👗","학습지 한 장":"✏️","신발 정리하기":"👟","빨래 개기 돕기":"👕",
   "알림장 확인하기":"📒","책가방 챙기기":"🎒","책 20분 읽기":"📚","설거지 돕기":"🍽️","용돈 기록하기":"💰"};
 const GUESS = [["강아지|개 ","🐶"],["고양이","🐱"],["물고기","🐟"],["양치|이 닦","🪥"],["손","🧼"],["세수|씻","🧼"],["목욕","🛁"],["책|독서","📚"],["그림|색칠","🎨"],["정리|청소","🧹"],["옷","👕"],["신발","👟"],["밥|먹","🍚"],["물","💧"],["우유","🥛"],["잠|자기","😴"],["운동|체조|줄넘기","🤸"],["피아노","🎹"],["노래","🎵"],["숙제|학습|공부|쓰기","✏️"],["가방","🎒"],["화분|식물","🪴"],["설거지|그릇","🍽️"],["인사","👋"],["장난감","🧸"],["블록","🧱"]];
+// 그림은 OS마다 다른 이모지 대신 같은 3D 그림(Fluent Emoji, MIT)을 써요: em/코드.webp
+const E3 = new Set(["1f308","1f331","1f333","1f338","1f349","1f353","1f354","1f355","1f35a","1f366","1f369","1f36a","1f36b","1f36c","1f36d","1f370","1f37d","1f37f","1f381","1f382","1f388","1f392","1f3a0","1f3a1","1f3a4","1f3a8","1f3aa","1f3ac","1f3ae","1f3af","1f3b5","1f3b9","1f3ca","1f3d6","1f3f0","1f41f","1f420","1f431","1f433","1f436","1f44b","1f455","1f457","1f45f","1f4a7","1f4b0","1f4d2","1f4d6","1f4da","1f4fa","1f5d1","1f634","1f64c","1f680","1f682","1f697","1f6b2","1f6c1","1f6cf","1f6d2","1f6dd","1f6f9","1f938","1f944","1f95b","1f962","1f963","1f981","1f984","1f996","1f9c1","1f9c3","1f9e6","1f9e9","1f9f1","1f9f8","1f9f9","1f9fa","1f9fc","1f9fd","1fa81","1faa5","1fab4","26bd","26fa","270f","2764","2b50"]);
+const emCode = e => [...e].map(c => c.codePointAt(0).toString(16)).filter(c => c !== "fe0f").join("-");
+const E = e => E3.has(emCode(e)) ? `<img class="e3" src="em/${emCode(e)}.webp" alt="" draggable="false">` : e;
+const STK = e => `<span class="stk">${E(e)}</span>`;
 const picOf = t => PIC[t] || (GUESS.find(([k]) => new RegExp(k).test(t + " ")) || [, "⭐"])[1];
 const customSay = t => T(t, `${t}, 지금 해 볼래 아니면 조금 있다 할래? 도움이 필요하면 말해 줘.`, "스스로 해냈구나!");
 const TIPS = [["고르게 해요","“할래, 안 할래?” 대신 “이거 먼저, 저거 먼저?”처럼 둘 중에 고르게 해요."],["같이 시작해요","처음 몇 번은 부모가 먼저 하고, 아이가 따라 하게 해요."],["재촉하지 않아요","“빨리 해!” 대신 기다려요. 안 하는 날이 있어도 괜찮아요."],["과정을 칭찬해요","“착하다”보다 “끝까지 해냈네”처럼 한 일을 말해 줘요."]];
@@ -365,7 +399,7 @@ const S = {
   },
   async uncheck(id) { if (shared()) return R.fs.deleteDoc(R.fs.doc(sub("checks"), id)); CH = CH.filter(x => x.id !== id); local.save(); draw(); },
   async redeem(r) {
-    const d = {kid: kid().id, t: r.t, cost: r.cost, by: me, at: Date.now()}, id = d.at + "_" + rid(5);
+    const d = {kid: kid().id, t: r.t, cost: r.cost, ...(r.pic ? {pic: r.pic} : {}), by: me, at: Date.now()}, id = d.at + "_" + rid(5);
     if (shared()) return R.fs.setDoc(R.fs.doc(sub("redeems"), id), d);
     RD = RD.concat({id, ...d}); local.save(); draw();
   },
@@ -457,7 +491,6 @@ function bindPicker(save) {
     if (save) updateKid(kid().id, {mascot: el.dataset.pick}).catch(fail);
   });
 }
-const gift = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07a1a"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#ff9b3d"/><rect x="11" y="7" width="2" height="14" fill="#ffcf3a"/><path d="M12 7 C9 2 5 4 7 7Z M12 7 C15 2 19 4 17 7Z" fill="#ffcf3a"/></svg>`;
 
 /* ---------- 아이 화면: 이 기기에서 켜 두면 다시 열어도 아이 화면으로 시작해요 ---------- */
 // 점수는 아이에게 "칭찬 스티커"로 보여 줘요: 했어요 1번 = 스티커 1장 = 10점
@@ -469,6 +502,8 @@ const STICKER_OF = {sprout: "🌱", dino: "🦖", whale: "🐳", car: "🚗", tr
 const stickerOf = K => K.sticker || STICKER_OF[K.mascot] || "⭐";
 const PER = 10, stickers = () => Math.max(0, Math.floor(points() / PER)), needSt = r => Math.max(1, Math.ceil(r.cost / PER));
 const RPIC = [["간식|과자|쿠키","🍪"],["아이스크림","🍦"],["사탕|젤리","🍬"],["놀이터|미끄럼","🛝"],["책","📚"],["영화|만화|티비|TV","🎬"],["장난감|레고","🧸"],["공원|소풍|나들이","🌳"],["게임","🎮"],["수영","🏊"],["자전거","🚲"],["캠핑","⛺"],["케이크|빵","🍰"]];
+const RW_PICS = ["🎁","🍦","🍪","🍬","🍭","🍫","🍩","🧁","🎂","🍕","🍔","🍿","🍉","🍓","🧃","🛝","🎡","🎠","🎪","🏰","🌳","🏖️","⛺","🏊","🚲","🛹","🪁","⚽","🎈","🧸","🧩","🎨","📚","🎬","📺","🎮","🎤","🎯","🚀","🦖","🐠","🦁","🚂","🚗","🛁","🛒"];
+const rwPic = r => r.pic || rpicOf(r.t);
 const rpicOf = t => (RPIC.find(([k]) => new RegExp(k).test(t)) || [, "🎁"])[1];
 function setKidMode(on) { kidMode = on; try { on ? localStorage.setItem(MODE_KEY, "kid") : localStorage.removeItem(MODE_KEY); } catch (e) {} draw(); scrollTo(0, 0); }
 function enterKid() {
@@ -476,7 +511,7 @@ function enterKid() {
   if (!P.roles?.[me]) S.profile({roles: {[me]: kid().name}}).catch(() => {});
   kidTab = "todo"; setKidMode(true);
 }
-const slots = (n, have, st) => `<div class="k-slots">${Array.from({length: n}, (_, i) => `<i class="${i < have ? "on" : ""}">${i < have ? st : ""}</i>`).join("")}</div>`;
+const slots = (n, have, st) => `<div class="k-slots">${Array.from({length: n}, (_, i) => `<i class="${i < have ? "on" : ""}">${i < have ? STK(st) : ""}</i>`).join("")}</div>`;
 function drawKid() {
   const K = kid(), kids = kidsOf(), b = band(months(K.birth)), td = today(), st = stickerOf(K);
   const tasks = [...b.tasks.map(x => x.t), ...(K.custom || [])];
@@ -493,12 +528,12 @@ function drawKid() {
     <div class="k-mode" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" aria-selected="${kidTab === k}" data-ktab="${k}">${n}</button>`).join("")}</div>
     ${kidTab === "board" ? kidBoard(K, st) : kidTab === "me" ? kidMe(K, st) : `<div class="k-body">
       <div class="k-hero">${mascot(total ? done / total : 0, !!kidPop)}<div><p class="k-say">${esc(say)}</p>
-        <div class="k-row" aria-label="오늘 스티커 ${done}개">${tasks.map((t, i) => `<i>${i < done ? st : ""}</i>`).join("")}</div></div></div>
+        <div class="k-row" aria-label="오늘 스티커 ${done}개">${tasks.map((t, i) => `<i class="${i < done ? "on" : ""}">${i < done ? STK(st) : ""}</i>`).join("")}</div></div></div>
       <div class="k-grid">${tasks.map((t, i) => { const d = doneMap[t]; return `
         <button type="button" class="k-card ${d ? "done" : ""} ${kidPop === t ? "pop" : ""}" data-kdo="${i}" ${d ? 'aria-disabled="true"' : ""} aria-label="${esc(t)}${d ? ", 했어요" : ""}">
-          <span class="pic" aria-hidden="true">${picOf(t)}</span><span class="nm">${esc(t)}</span>
-          ${d ? `<span class="stamp" aria-hidden="true">${st}</span><span class="who">${esc(label(d.by))} · ${hm(d.at)}</span>` : ""}
-          ${kidPop === t ? `<span class="k-plus" aria-hidden="true">${st}</span>` : ""}</button>`; }).join("")}</div></div>`}
+          <span class="pic" aria-hidden="true">${E(picOf(t))}</span><span class="nm">${esc(t)}</span>
+          ${d ? `<span class="stamp" aria-hidden="true">${STK(st)}</span><span class="who">${esc(label(d.by))} · ${hm(d.at)}</span>` : ""}
+          ${kidPop === t ? `<span class="k-plus" aria-hidden="true">${STK(st)}</span>` : ""}</button>`; }).join("")}</div></div>`}
   </div>`;
   el.querySelectorAll("[data-ktab]").forEach(x => x.onclick = () => { kidTab = x.dataset.ktab; drawKid(); el.scrollTop = 0; });
   const popped = kidPop; kidPop = null;
@@ -527,22 +562,22 @@ function kidBoard(K, st) {
   return `<div class="k-board"><h3>${esc(K.name)} 스티커 <em>${have}장</em></h3>${slots(shown, have, st)}
       ${have > shown ? `<p class="k-more">그리고 ${have - shown}장 더!</p>` : ""}</div>
     <div class="k-rws">${rewards.map(r => { const n = needSt(r), ok = have >= n; return `
-      <div class="k-rw ${ok ? "ready" : ""}"><span class="pic" aria-hidden="true">${rpicOf(r.t)}</span><b>${esc(r.t)}</b>
+      <div class="k-rw ${ok ? "ready" : ""}"><span class="pic" aria-hidden="true">${E(rwPic(r))}</span><b>${esc(r.t)}</b>
         ${n <= 12 ? slots(n, have, st) : `<div class="meter" aria-hidden="true"><i style="width:${Math.min(100, have / n * 100)}%"></i></div>`}
-        <small>${ok ? "다 모았어요! 엄마·아빠에게 말해요" : `스티커 ${n}장 모으면 받아요 · ${n - have}장 남았어요`}</small></div>`; }).join("") || `<div class="k-rw"><span class="pic">🎁</span><b>아직 보상이 없어요</b><small>엄마·아빠가 만들어 줄 거예요</small></div>`}</div>
-    ${got.length ? `<div class="k-got"><b>받은 보상</b>${got.map(r => `${rpicOf(r.t)} ${esc(r.t)} · ${dayLabel(r.at)}`).join("<br>")}</div>` : ""}`;
+        <small>${ok ? esc(r.done || "다 모았어요! 엄마·아빠에게 말해요") : r.say ? `${esc(r.say)} · ${n - have}장 남았어요` : `스티커 ${n}장 모으면 받아요 · ${n - have}장 남았어요`}</small></div>`; }).join("") || `<div class="k-rw"><span class="pic">${E("🎁")}</span><b>아직 보상이 없어요</b><small>엄마·아빠가 만들어 줄 거예요</small></div>`}</div>
+    ${got.length ? `<div class="k-got"><b>받은 보상</b>${got.map(r => `${E(rwPic(r))} ${esc(r.t)} · ${dayLabel(r.at)}`).join("<br>")}</div>` : ""}`;
 }
 function kidMe(K, st) {
   return `<div class="k-board"><h3>내 친구 고르기</h3>
       <div class="k-pick" role="radiogroup" aria-label="내 친구">${Object.entries(MASCOTS).map(([k, m]) => `<button type="button" role="radio" aria-checked="${(K.mascot || "sprout") === k}" data-kmas="${k}">${mascot(1, false, k)}${m.name}</button>`).join("")}</div></div>
     <div class="k-board"><h3>내 스티커 고르기</h3>
-      <div class="k-pick" role="radiogroup" aria-label="내 스티커">${[...new Set([st, ...STICKERS])].map(e => `<button type="button" role="radio" aria-checked="${e === st}" aria-label="스티커 ${e}" data-kst="${e}"><span class="em">${e}</span></button>`).join("")}</div></div>`;
+      <div class="k-pick" role="radiogroup" aria-label="내 스티커">${[...new Set([st, ...STICKERS])].map(e => `<button type="button" role="radio" aria-checked="${e === st}" aria-label="스티커 ${e}" data-kst="${e}"><span class="em">${STK(e)}</span></button>`).join("")}</div></div>`;
 }
 function party(K, M) {
   const d = document.createElement("div"); d.className = "k-party";
   const colors = ["#ffcf3a", "#ff6b6b", "#3a86e8", "#3fb36d", "#ff9b3d", "#c06bff"];
   d.innerHTML = Array.from({length: 40}, (_, i) => `<i style="left:${(i * 37) % 100}vw;background:${colors[i % 6]};animation-delay:${(i % 10) * .12}s"></i>`).join("") +
-    `<div>${mascot(1, true, MASCOTS[K.mascot] ? K.mascot : "sprout")}<b>${esc(K.name)}, ${esc(M.end)}</b><span>오늘 스티커 ${esc(stickerOf(K))} 다 모았어요! 화면을 누르면 닫혀요</span></div>`;
+    `<div>${mascot(1, true, MASCOTS[K.mascot] ? K.mascot : "sprout")}<b>${esc(K.name)}, ${esc(M.end)}</b><span>오늘 스티커 ${E(stickerOf(K))} 다 모았어요! 화면을 누르면 닫혀요</span></div>`;
   d.onclick = () => d.remove();
   document.body.appendChild(d);
 }
@@ -567,23 +602,37 @@ function calendar(st) {
   const top = Object.entries(cnt).sort((a, z) => z[1] - a[1])[0];
   const cell = d => { const k = ymd(d), n = c[k] || 0;
     return `<button type="button" class="cd ${n ? "on" : ""} ${k === td ? "today" : ""} ${k === selDay ? "sel" : ""}" data-day="${k}" ${k > td ? "disabled" : ""} aria-label="${d.getMonth() + 1}월 ${d.getDate()}일 스티커 ${n}장">
-      ${calView === "week" ? `<span class="wd">${wk[d.getDay()]}</span>` : ""}<span class="dn">${d.getDate()}</span><span class="ds">${n ? `${st}${n}` : ""}</span></button>`; };
+      ${calView === "week" ? `<span class="wd">${wk[d.getDay()]}</span>` : ""}<span class="dn">${d.getDate()}</span><span class="ds">${n ? `${E(st)}${n}` : ""}</span></button>`; };
   let detail = "";
   if (selDay && keys.includes(selDay)) {
     const dc = myCH().filter(x => x.date === selDay).sort((a, z) => a.at - z.at), dr = myRD().filter(x => ymd(new Date(x.at)) === selDay);
-    detail = `<div class="cal-day"><b>${+selDay.slice(5, 7)}월 ${+selDay.slice(8)}일 · ${st} ${dc.length}장</b>
-      ${dc.map(x => `<div>${picOf(x.task)} ${esc(x.task)} ${tag(x.by)} <span class="tm">${hm(x.at)}</span></div>`).join("") || `<div class="tm">이날은 체크한 일이 없어요</div>`}
-      ${dr.map(x => `<div>${rpicOf(x.t)} 보상 · ${esc(x.t)} ${tag(x.by)} <span class="tm">${hm(x.at)}</span></div>`).join("")}</div>`;
+    detail = `<div class="cal-day"><b>${+selDay.slice(5, 7)}월 ${+selDay.slice(8)}일 · ${E(st)} ${dc.length}장</b>
+      ${dc.map(x => `<div>${E(picOf(x.task))} ${esc(x.task)} ${tag(x.by)} <span class="tm">${hm(x.at)}</span></div>`).join("") || `<div class="tm">이날은 체크한 일이 없어요</div>`}
+      ${dr.map(x => `<div>${E(rwPic(x))} 보상 · ${esc(x.t)} ${tag(x.by)} <span class="tm">${hm(x.at)}</span></div>`).join("")}</div>`;
   }
   return `<div class="cal-head"><button type="button" class="calnav" data-calnav="-1" aria-label="이전">‹</button><b>${title}</b>
       <button type="button" class="calnav" data-calnav="1" aria-label="다음" ${calOff >= 0 ? "disabled" : ""}>›</button>
       ${calOff ? `<button type="button" class="mini" data-calnav="0">오늘</button>` : ""}</div>
-    <div class="cal-sum">${st} 스티커 <b>${tot}장</b> · <b>${act}일</b> 해냄${top ? ` · 가장 많이 한 일 <b>${esc(top[0])}</b> ${top[1]}번` : ""}</div>
+    <div class="cal-sum">${E(st)} 스티커 <b>${tot}장</b> · <b>${act}일</b> 해냄${top ? ` · 가장 많이 한 일 <b>${esc(top[0])}</b> ${top[1]}번` : ""}</div>
     <div class="cal ${calView}">${calView === "month" ? wk.map(w => `<span class="wh">${w}</span>`).join("") + "<span></span>".repeat(lead) : ""}${days.map(cell).join("")}</div>
     ${detail || `<p class="tm" style="margin:8px 0 0;font-size:13px">날짜를 누르면 그날 한 일과 누가 체크했는지 보여요.</p>`}`;
 }
 
+/* 보상 꾸미기: 아이 화면 스티커판에 보일 그림과 말 */
+function rwEditor(r) {
+  const cur = rwPick || rwPic(r), n = needSt(r);
+  return `<form class="rw-ed" id="rwEdit">
+    <div class="rw-ed-top"><span class="big" id="rwPrev">${E(cur)}</span><div><b>아이 화면에 이렇게 보여요</b><span>그림을 누르면 바뀌어요</span></div></div>
+    <div class="rw-pics" role="radiogroup" aria-label="보상 그림">${[...new Set([cur, ...RW_PICS])].map(e => `<button type="button" role="radio" aria-checked="${e === cur}" aria-label="그림 ${e}" data-rwpic="${e}">${E(e)}</button>`).join("")}</div>
+    <label>보상 이름<input id="reT" value="${esc(r.t)}" maxlength="20" required></label>
+    <label>필요한 스티커<input id="reC" type="number" min="1" step="1" inputmode="numeric" value="${n}" required></label>
+    <label>모으는 동안 아이에게 하는 말 <small>비우면 "스티커 ${n}장 모으면 받아요"</small><input id="reS" value="${esc(r.say || "")}" maxlength="40" placeholder="예: 주말에 아빠랑 놀이터 가자!"></label>
+    <label>다 모았을 때 하는 말 <small>비우면 "다 모았어요! 엄마·아빠에게 말해요"</small><input id="reD" value="${esc(r.done || "")}" maxlength="40" placeholder="예: 와! 엄마한테 아이스크림 사 달라고 해!"></label>
+    <button type="submit" class="primary">저장</button></form>`;
+}
+
 /* ---------- views ---------- */
+let rwEd = null, rwPick = null;
 let open = false, editRw = false, sure = null, unSure = null, hopNext = false, addKid = false, delSure = false;
 function onboarding() {
   return `<div class="top">${mascot(0)}<div class="who"><b>처음 오셨네요</b><small>아이 정보를 넣으면 시작해요. 둘째부터는 시작한 뒤 ＋로 더해요</small></div></div>
@@ -633,26 +682,27 @@ function draw() {
 </form>${shareBox()}` : ""}
     <div class="msg">${msg}</div>
     <div class="bar"><div class="track"><div class="fill" style="width:${total ? done / total * 100 : 0}%"></div></div><span class="cnt">${done} / ${total} 완료</span></div>
-    <div class="stats"><div class="stat"><b>${st} ${stickers()}장</b><span>모은 스티커</span></div><div class="stat"><b>${streak()}일</b><span>연속 해냄</span></div><div class="stat"><b>${myCH().length}개</b><span>지금까지</span></div></div>
+    <div class="stats"><div class="stat"><b>${E(st)} ${stickers()}장</b><span>모은 스티커</span></div><div class="stat"><b>${streak()}일</b><span>연속 해냄</span></div><div class="stat"><b>${myCH().length}개</b><span>지금까지</span></div></div>
     <button class="kidbtn" type="button" id="toKid">${esc(K.name)}에게 아이 화면 보여 주기</button>
     <h2>오늘 꼭 해요 ${total - done > 0 ? `<span class="pill">${total - done}개 남음</span>` : ""}</h2>
     <p class="lead">${b.name}에 맞는 할 일이에요. 아이에게 말로 제안하고, 해내면 함께 “했어요”를 눌러요.</p>
     <div class="list">${tasks.map((x, i) => { const d = doneMap[x.t], ci = custom.indexOf(x.t); return `
       <div class="task ${d ? "done" : ""}"><span class="dot"></span><div class="t"><b>${esc(x.t)}</b>
-        <div class="meta">${d ? `${tag(d.by)}<span class="tm">${hm(d.at)} 체크</span>` : `<i>${st} +1</i>`}</div>
+        <div class="meta">${d ? `${tag(d.by)}<span class="tm">${hm(d.at)} 체크</span>` : `<i>${E(st)} +1</i>`}</div>
         <p class="say ${d ? "praise" : ""}"><span>${d ? "칭찬해 주세요" : "이렇게 말해 보세요"}</span>“${esc(d ? x.praise : x.say)}”</p></div>
       <div class="acts">${d ? `<button class="did undo" data-undo="${esc(d.id)}">취소</button>` : `<button class="did" data-do="${i}">했어요</button>`}
       ${ci >= 0 && !d ? `<button class="x" data-cdel="${ci}" aria-label="${esc(x.t)} 삭제">×</button>` : ""}</div></div>`; }).join("")}</div>
     <form class="add" id="addForm"><input id="newT" placeholder="우리 집 할 일 더하기" maxlength="20" aria-label="새 할 일"><button type="submit">추가</button></form>
     <div class="h2row"><h2>스티커로 받는 보상</h2><button id="editRw" type="button">${editRw ? "완료" : "편집"}</button></div>
     <div class="rewards">${rewards.map((r, i) => { const need = needSt(r) - stickers(); return `
-      <div class="rw"><span class="gift">${gift}</span><div class="t"><b>${esc(r.t)}</b><span>${st} 스티커 ${needSt(r)}장${need > 0 && !editRw ? ` · ${need}장 더 모으면 돼요` : ""}</span></div>
-      ${editRw ? `<button class="x" data-rwdel="${i}" aria-label="${esc(r.t)} 삭제">×</button>` : `<button class="did ${sure === i ? "sure" : ""}" data-get="${i}" ${need > 0 ? "disabled" : ""}>${sure === i ? "정말 받을까요?" : "받기"}</button>`}</div>`; }).join("") || `<p style="color:var(--dim);margin:0;font-size:14px">편집을 눌러 보상을 만들어 주세요.</p>`}</div>
+      <div class="rw"><span class="gift">${E(rwPic(r))}</span><div class="t"><b>${esc(r.t)}</b><span>${E(st)} 스티커 ${needSt(r)}장${need > 0 && !editRw ? ` · ${need}장 더 모으면 돼요` : ""}</span>${editRw && (r.say || r.done) ? `<span class="rw-say">아이 화면: ${esc(r.say || "")}${r.say && r.done ? " / " : ""}${esc(r.done || "")}</span>` : ""}</div>
+      ${editRw ? `<button class="mini" type="button" data-rwed="${i}">${rwEd === i ? "닫기" : "꾸미기"}</button><button class="x" data-rwdel="${i}" aria-label="${esc(r.t)} 삭제">×</button>` : `<button class="did ${sure === i ? "sure" : ""}" data-get="${i}" ${need > 0 ? "disabled" : ""}>${sure === i ? "정말 받을까요?" : "받기"}</button>`}</div>`; }).join("") || `<p style="color:var(--dim);margin:0;font-size:14px">편집을 눌러 보상을 만들어 주세요.</p>`}</div>
+    ${editRw && rwEd != null && rewards[rwEd] ? rwEditor(rewards[rwEd]) : ""}
     ${editRw ? `<form class="add" id="rwForm"><input id="rwT" placeholder="보상 이름" maxlength="20" required aria-label="보상 이름"><input id="rwC" class="cost" type="number" min="1" step="1" inputmode="numeric" placeholder="스티커" required aria-label="필요한 스티커 수"><button type="submit">추가</button></form>` : ""}
     <div class="h2row"><h2>달력</h2><div class="seg" role="tablist">${[["week","주간"],["month","월간"]].map(([k, n]) => `<button type="button" role="tab" aria-selected="${calView === k}" data-cal="${k}">${n}</button>`).join("")}</div></div>
     ${calendar(st)}
     <h2>최근 기록</h2>
-    <ul class="log">${log.map(x => `<li>${tag(x.by)}<div>${x.k === "c" ? `${esc(x.task)} 체크` : `보상 · ${esc(x.t)}`}<small>${dayLabel(x.at)} ${hm(x.at)}</small></div><span class="pt ${x.k === "c" ? "plus" : "minus"}">${x.k === "c" ? `${st} +1` : `${st} −${needSt(x)}`}${x.k === "r" ? `<button class="unrd ${unSure === x.id ? "sure" : ""}" type="button" data-unrd="${esc(x.id)}">${unSure === x.id ? "정말 취소?" : "취소"}</button>` : ""}</span></li>`).join("") || `<li style="grid-template-columns:1fr;color:var(--dim)">아직 기록이 없어요. 첫 "했어요"를 눌러 보세요.</li>`}</ul>
+    <ul class="log">${log.map(x => `<li>${tag(x.by)}<div>${x.k === "c" ? `${esc(x.task)} 체크` : `보상 · ${esc(x.t)}`}<small>${dayLabel(x.at)} ${hm(x.at)}</small></div><span class="pt ${x.k === "c" ? "plus" : "minus"}">${x.k === "c" ? `${E(st)} +1` : `${E(st)} −${needSt(x)}`}${x.k === "r" ? `<button class="unrd ${unSure === x.id ? "sure" : ""}" type="button" data-unrd="${esc(x.id)}">${unSure === x.id ? "정말 취소?" : "취소"}</button>` : ""}</span></li>`).join("") || `<li style="grid-template-columns:1fr;color:var(--dim)">아직 기록이 없어요. 첫 "했어요"를 눌러 보세요.</li>`}</ul>
     <p class="status">${liveTag()}</p>`;
   hopNext = false;
   bind(b, rewards, picks, custom, K);
@@ -715,7 +765,15 @@ function bind(b, rewards, picks, custom, K) {
     if (picks.includes(v)) return toast("이미 있는 할 일이에요");
     updateKid(K.id, {custom: [...custom, v]}).catch(fail); };
   document.getElementById("gear").onclick = () => { open = !open; addKid = false; delSure = false; draw(); };
-  document.getElementById("editRw").onclick = () => { editRw = !editRw; sure = null; draw(); };
+  document.getElementById("editRw").onclick = () => { editRw = !editRw; sure = null; rwEd = null; draw(); };
+  q("[data-rwed]").forEach(el => el.onclick = () => { const i = +el.dataset.rwed; rwEd = rwEd === i ? null : i; rwPick = rwEd == null ? null : rwPic(rewards[i]); draw(); });
+  q("[data-rwpic]").forEach(el => el.onclick = () => { rwPick = el.dataset.rwpic; q("[data-rwpic]").forEach(b => b.setAttribute("aria-checked", b === el)); document.getElementById("rwPrev").innerHTML = E(rwPick); });
+  const ef = document.getElementById("rwEdit");
+  if (ef) ef.onsubmit = e => { e.preventDefault(); const v = id => document.getElementById(id).value.trim();
+    const r = rewards[rwEd], t = v("reT") || r.t, n = Math.max(1, Math.round(+v("reC") || needSt(r)));
+    const nr = {...r, t, cost: n * PER, pic: rwPick || rwPic(r), say: v("reS"), done: v("reD")};
+    if (!nr.say) delete nr.say; if (!nr.done) delete nr.done;
+    const i = rwEd; rwEd = null; S.profile({rewards: rewards.map((x, j) => j === i ? nr : x)}).then(() => toast("보상을 바꿨어요. 아이 화면에도 바로 보여요"), fail); };
   q("[data-rwdel]").forEach(el => el.onclick = () => S.profile({rewards: rewards.filter((_, i) => i !== +el.dataset.rwdel)}).catch(fail));
   q("[data-get]").forEach(el => el.onclick = () => {
     const i = +el.dataset.get, r = rewards[i];
@@ -725,7 +783,7 @@ function bind(b, rewards, picks, custom, K) {
   });
   const rf = document.getElementById("rwForm");
   if (rf) rf.onsubmit = e => { e.preventDefault(); const t = document.getElementById("rwT").value.trim(), cost = Math.max(1, Math.round(+document.getElementById("rwC").value || 0)) * PER;
-    if (t) S.profile({rewards: [...rewards, {t, cost}]}).catch(fail); };
+    if (t) { rwEd = rewards.length; rwPick = rpicOf(t); S.profile({rewards: [...rewards, {t, cost, pic: rpicOf(t)}]}).catch(fail); } };
   bindShare();
   if (open) bindPicker(true);
   const f = document.getElementById("form");
