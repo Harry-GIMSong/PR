@@ -310,6 +310,9 @@ body.kidmode #kid{display:block}
 .k-prpop .why{display:block;font:400 clamp(22px,4vw,30px) Jua,sans-serif!important;color:#1d2420!important;margin-bottom:6px}
 .k-party .stk-big{display:block;font-size:80px!important;line-height:1.1;margin:-4px 0 6px;animation:kstick .5s}
 .k-party .stk-big .stk{font:inherit!important;line-height:1}
+.pr-acts{display:flex;align-items:center;gap:2px;grid-column:2}
+.pr.on{border-color:#ffb020;background:light-dark(#fff8e1,#2a2a1c)}
+.pr .x{position:static}
 </style>
 </head>
 <body>
@@ -679,6 +682,17 @@ function calendar(st) {
     ${detail || `<p class="tm" style="margin:8px 0 0;font-size:13px">날짜를 누르면 그날 한 일과 누가 체크했는지 보여요.</p>`}`;
 }
 
+/* 칭찬 항목 꾸미기: 그림과 칭찬할 때 하는 말 */
+function prEditor(x) {
+  const cur = prPick || x.pic || picOf(x.t);
+  return `<form class="rw-ed" id="prEdit">
+    <div class="rw-ed-top"><span class="big" id="prPrev">${E(cur)}</span><div><b>칭찬 스티커 그림</b><span>아이 화면 "오늘 받은 칭찬"에 이 그림으로 붙어요</span></div></div>
+    <div class="rw-pics" role="radiogroup" aria-label="칭찬 그림">${[...new Set([cur, ...PRAISE_PICS, ...RW_PICS])].map(e => `<button type="button" role="radio" aria-checked="${e === cur}" aria-label="그림 ${e}" data-prpic="${e}">${E(e)}</button>`).join("")}</div>
+    <label>칭찬할 일<input id="peT" value="${esc(x.t)}" maxlength="20" required></label>
+    <label>칭찬할 때 하는 말 <small>비우면 "${esc(x.t)}, 정말 멋졌어! 엄마·아빠가 다 봤어"</small><input id="peS" value="${esc(x.say || "")}" maxlength="60" placeholder="예: 무서웠을 텐데 입을 크게 벌려 줘서 금방 끝났어!"></label>
+    <button type="submit" class="primary">저장</button></form>`;
+}
+
 /* 보상 꾸미기: 아이 화면 스티커판에 보일 그림과 말 */
 function rwEditor(r) {
   const cur = rwPick || rwPic(r), n = needSt(r);
@@ -693,7 +707,7 @@ function rwEditor(r) {
 }
 
 /* ---------- views ---------- */
-let rwEd = null, rwPick = null, editPr = false, prSaid = "";
+let rwEd = null, rwPick = null, editPr = false, prSaid = "", prEd = null, prPick = null;
 let open = false, editRw = false, sure = null, unSure = null, hopNext = false, addKid = false, delSure = false;
 function onboarding() {
   return `<div class="top">${mascot(0)}<div class="who"><b>처음 오셨네요</b><small>아이 정보를 넣으면 시작해요. 둘째부터는 시작한 뒤 ＋로 더해요</small></div></div>
@@ -757,8 +771,9 @@ function draw() {
     <form class="add" id="addForm"><input id="newT" placeholder="우리 집 할 일 더하기" maxlength="20" aria-label="새 할 일"><button type="submit">추가</button></form>
     <div class="h2row"><h2>칭찬 스티커 주기</h2><button id="editPr" type="button">${editPr ? "완료" : "편집"}</button></div>
     <p class="lead">할 일 말고도 잘한 순간이 보이면 바로 붙여 주세요. 하루에 몇 번이든 줄 수 있어요.</p>
-    <div class="praise">${praisesOf().map((x, i) => editPr ? `<div class="pr"><span class="pp">${E(x.pic || picOf(x.t))}</span><b>${esc(x.t)}</b><button type="button" class="x" data-prdel="${i}" aria-label="${esc(x.t)} 빼기">×</button></div>`
+    <div class="praise">${praisesOf().map((x, i) => editPr ? `<div class="pr ${prEd === i ? "on" : ""}"><span class="pp">${E(x.pic || picOf(x.t))}</span><b>${esc(x.t)}</b><span class="pr-acts"><button type="button" class="mini" data-pred="${i}">${prEd === i ? "닫기" : "꾸미기"}</button><button type="button" class="x" data-prdel="${i}" aria-label="${esc(x.t)} 빼기">×</button></span></div>`
       : `<button type="button" class="pr" data-pr="${i}"><span class="pp">${E(x.pic || picOf(x.t))}</span><b>${esc(x.t)}</b><i>${E(st)} +1</i></button>`).join("")}</div>
+    ${editPr && prEd != null && praisesOf()[prEd] ? prEditor(praisesOf()[prEd]) : ""}
     ${editPr ? `<form class="add" id="prForm"><input id="prT" placeholder="칭찬할 일 (예: 양치 안 울고 하기)" maxlength="20" required aria-label="칭찬할 일"><button type="submit">추가</button></form>
       ${P.praises ? `<button type="button" class="mini" id="prReset" style="margin-top:8px">기본 목록으로 되돌리기</button>` : ""}` : ""}
     ${todayPr.length ? `<div class="pr-today"><b>오늘 받은 칭찬 ${todayPr.length}개</b>${todayPr.map(x => `<div><span class="pp">${E(x.pic || picOf(x.task))}</span><span class="pt-t">${esc(x.task)}</span>${tag(x.by)}<span class="tm">${hm(x.at)}</span><button class="did undo" type="button" data-undo="${esc(x.id)}">취소</button></div>`).join("")}</div>` : ""}
@@ -827,8 +842,14 @@ function bind(b, rewards, picks, custom, K) {
   });
   q("[data-cdel]").forEach(el => el.onclick = () => updateKid(K.id, {custom: custom.filter((_, i) => i !== +el.dataset.cdel)}).catch(fail));
   document.getElementById("toKid").onclick = () => enterKid();
-  document.getElementById("editPr").onclick = () => { editPr = !editPr; prSaid = ""; draw(); };
-  q("[data-prdel]").forEach(el => el.onclick = () => S.profile({praises: praisesOf().filter((_, j) => j !== +el.dataset.prdel)}).catch(fail));
+  document.getElementById("editPr").onclick = () => { editPr = !editPr; prSaid = ""; prEd = null; draw(); };
+  q("[data-pred]").forEach(el => el.onclick = () => { const i = +el.dataset.pred; prEd = prEd === i ? null : i; prPick = prEd == null ? null : (praisesOf()[i].pic || picOf(praisesOf()[i].t)); draw(); });
+  q("[data-prpic]").forEach(el => el.onclick = () => { prPick = el.dataset.prpic; q("[data-prpic]").forEach(b => b.setAttribute("aria-checked", b === el)); document.getElementById("prPrev").innerHTML = E(prPick); });
+  const pe = document.getElementById("prEdit");
+  if (pe) pe.onsubmit = e => { e.preventDefault(); const v = id => document.getElementById(id).value.trim(), list = praisesOf(), x = list[prEd];
+    const nx = {...x, t: v("peT") || x.t, pic: prPick || x.pic, say: v("peS")}; if (!nx.say) delete nx.say;
+    const i = prEd; prEd = null; S.profile({praises: list.map((y, j) => j === i ? nx : y)}).then(() => toast("칭찬 항목을 바꿨어요"), fail); };
+  q("[data-prdel]").forEach(el => el.onclick = () => { prEd = null; S.profile({praises: praisesOf().filter((_, j) => j !== +el.dataset.prdel)}).catch(fail); });
   q("[data-pr]").forEach(el => el.onclick = () => {
     const x = praisesOf()[+el.dataset.pr]; prSaid = praiseSay(x);
     S.praise(x.t, x.pic || picOf(x.t)).then(() => toast(`${stickerOf(K)} 칭찬 스티커 1장! ${x.t}`), fail);
@@ -836,9 +857,9 @@ function bind(b, rewards, picks, custom, K) {
   const pf = document.getElementById("prForm");
   if (pf) pf.onsubmit = e => { e.preventDefault(); const t = document.getElementById("prT").value.trim(); if (!t) return;
     const pic = (GUESS.find(([k]) => new RegExp(k).test(t + " ")) || [, "🌟"])[1];
-    S.profile({praises: [...praisesOf(), {t, pic}]}).catch(fail); };
+    const list = praisesOf(); prEd = list.length; prPick = pic; S.profile({praises: [...list, {t, pic}]}).catch(fail); };
   const prr = document.getElementById("prReset");
-  if (prr) prr.onclick = () => S.profile({praises: null}).then(() => { delete P.praises; draw(); }).catch(fail);
+  if (prr) prr.onclick = () => (prEd = null) || S.profile({praises: null}).then(() => { delete P.praises; draw(); }).catch(fail);
   q("[data-cal]").forEach(el => el.onclick = () => { calView = el.dataset.cal; calOff = 0; selDay = null; draw(); });
   q("[data-calnav]").forEach(el => el.onclick = () => { const v = +el.dataset.calnav; calOff = v ? Math.min(0, calOff + v) : 0; selDay = null; draw(); });
   q("[data-day]").forEach(el => el.onclick = () => { selDay = selDay === el.dataset.day ? null : el.dataset.day; draw(); });
