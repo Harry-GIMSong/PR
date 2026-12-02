@@ -373,6 +373,25 @@ body.kidmode #kid{display:block}
 .hero .bar{margin-top:10px}
 .hero .sumrow{margin-top:10px}
 .hero .icon{background:light-dark(#fff,#1b211d)}
+/* 할 일: 접힌 한 줄, 누르면 말 예시·체크한 사람·취소 */
+.task{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;padding:8px 10px 8px 8px}
+.tsum{display:flex;align-items:center;gap:10px;background:none;border:0;padding:4px;text-align:left;cursor:pointer;color:var(--ink);font:inherit;border-radius:12px;min-height:48px}
+.tsum .t{display:block;flex:1}
+.tsum .t b{display:block;font-size:16px}
+.tsum .t small{display:flex;align-items:center;gap:4px;font-size:12.5px;color:var(--dim)}
+.chev{width:7px;height:7px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px;transition:transform .2s}
+.task.open .chev{transform:rotate(-135deg) translate(-1px,-1px)}
+.task .acts{display:flex;align-items:center}
+.task .ok{font-size:30px;line-height:1;padding:0 8px}
+.task.done .tsum .t b{color:var(--dim)}
+.tdet{grid-column:1/-1;border-top:1px dashed var(--line);padding:10px 6px 4px;display:grid;gap:8px}
+.tdet .say{margin:0;background:var(--sub);border-radius:4px 14px 14px 14px;padding:9px 12px;color:var(--ink);font-size:14.5px}
+.tdet .say span{display:block;margin:0 0 2px}
+.tdet .tip{margin:0;font-size:12.5px;color:var(--dim)}
+.trow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.trow:empty{display:none}
+.trow .mini{margin-left:auto}
+@media(max-width:899px){body:not(.kidmode) .toast{bottom:calc(92px + env(safe-area-inset-bottom,0px))}}
 </style>
 </head>
 <body>
@@ -768,7 +787,7 @@ function rwEditor(r) {
 
 /* ---------- views ---------- */
 const PTAB_KEY = "haenaem-ptab";
-let logMore = false;
+let logMore = false; const openT = new Set();
 let ptab = (() => { try { return localStorage.getItem(PTAB_KEY) || "today"; } catch (e) { return "today"; } })();
 let rwEd = null, rwPick = null, editPr = false, prSaid = "", prEd = null, prPick = null;
 let open = false, editRw = false, sure = null, unSure = null, hopNext = false, addKid = false, delSure = false;
@@ -830,11 +849,16 @@ function draw() {
     <h2>오늘 꼭 해요</h2>
     <p class="lead">${b.name}에 맞는 할 일이에요. 아래 말로 제안하고, 해내면 함께 “했어요”!</p>
     <div class="list">${tasks.map((x, i) => { const d = doneMap[x.t], ci = custom.indexOf(x.t); return `
-      <div class="task ${d ? "done" : ""}"><span class="tp">${E(picOf(x.t))}</span><div class="t"><b>${esc(x.t)}</b>
-        ${d ? `<div class="meta">${tag(d.by)}<span class="tm">${hm(d.at)} 체크</span></div>` : ""}
-        <p class="say ${d ? "praise" : ""}"><span>${d ? "칭찬해 주세요" : "이렇게 말해 보세요"}</span>${esc(d ? x.praise : x.say)}</p></div>
-      <div class="acts">${d ? `<button class="did undo" data-undo="${esc(d.id)}">취소</button>` : `<button class="did" data-do="${i}">했어요</button>`}
-      ${ci >= 0 && !d ? `<button class="x" data-cdel="${ci}" aria-label="${esc(x.t)} 삭제">×</button>` : ""}</div></div>`; }).join("")}</div>
+      <div class="task ${d ? "done" : ""} ${openT.has(x.t) ? "open" : ""}">
+        <button type="button" class="tsum" data-topen="${i}" aria-expanded="${openT.has(x.t)}"><span class="tp">${E(picOf(x.t))}</span>
+          <span class="t"><b>${esc(x.t)}</b><small>${d ? `${esc(label(d.by))} · ${hm(d.at)} 체크` : "어떻게 말할까요?"}<span class="chev" aria-hidden="true"></span></small></span></button>
+        <div class="acts">${d ? `<span class="ok" aria-label="했어요">${STK(st)}</span>` : `<button class="did" data-do="${i}">했어요</button>`}</div>
+        ${openT.has(x.t) ? `<div class="tdet">
+          <p class="say ${d ? "praise" : ""}"><span>${d ? "칭찬해 주세요" : "이렇게 말해 보세요"}</span>“${esc(d ? x.praise : x.say)}”</p>
+          ${!d && b.tip ? `<p class="tip">${esc(b.tip)}</p>` : ""}
+          <div class="trow">${d ? `${tag(d.by)}<span class="tm">${hm(d.at)}에 체크했어요</span><button class="mini" data-undo="${esc(d.id)}">체크 취소</button>` : ""}
+          ${ci >= 0 ? `<button class="mini" data-cdel="${ci}">이 할 일 빼기</button>` : ""}</div></div>` : ""}
+      </div>`; }).join("")}</div>
     <form class="add" id="addForm"><input id="newT" placeholder="우리 집 할 일 더하기" maxlength="20" aria-label="새 할 일"><button type="submit">추가</button></form>
     <details class="gd"><summary>개월 수별 할 일 · 이렇게 도와주세요</summary><div class="guide in">${guideHTML(b)}</div></details>
     </section>
@@ -907,7 +931,8 @@ function bind(b, rewards, picks, custom, K) {
   if (kd) kd.onclick = () => { if (!delSure) { delSure = true; return draw(); }
     delSure = false; open = false; const rest = kidsOf().filter(k => k.id !== K.id); setKid(rest[0].id);
     saveKids(rest).then(() => toast(`${K.name}을(를) 목록에서 뺐어요`), fail); };
-  q("[data-do]").forEach(el => el.onclick = () => { const t = picks[+el.dataset.do]; hopNext = true; S.check(t).then(() => toast(`${stickerOf(K)} 스티커 1장! ${t}`), fail); });
+  q("[data-topen]").forEach(el => el.onclick = () => { const t = picks[+el.dataset.topen]; openT.has(t) ? openT.delete(t) : openT.add(t); draw(); });
+  q("[data-do]").forEach(el => el.onclick = () => { const t = picks[+el.dataset.do]; hopNext = true; openT.add(t); S.check(t).then(() => toast(`${stickerOf(K)} 스티커 1장! ${t}`), fail); });
   q("[data-undo]").forEach(el => el.onclick = () => {
     // 보상에 이미 쓴 점수는 되돌릴 수 없게: 취소하면 점수가 0 밑으로 내려가는 경우 막아요
     if (points() < PER) return toast("이미 보상에 쓴 스티커라 취소할 수 없어요. 최근 기록에서 보상을 먼저 취소해 주세요");
