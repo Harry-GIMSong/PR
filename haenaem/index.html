@@ -83,6 +83,29 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .add{display:flex;gap:8px;margin-top:10px}
 .add input{flex:1;height:44px;border-radius:12px;border:1px solid var(--line);background:light-dark(#fff,#222924);color:var(--ink);padding:0 12px;font:16px "Noto Sans KR",sans-serif}
 .add button{height:44px;border-radius:12px;border:0;background:var(--g);color:#fff;font-weight:700;padding:0 16px;cursor:pointer}
+.seg{display:inline-flex;background:var(--sub);border-radius:12px;padding:3px}
+.h2row .seg button{border:0;background:none;height:34px;padding:0 14px;border-radius:9px;font:700 13px "Noto Sans KR",sans-serif;color:var(--dim);cursor:pointer}
+.h2row .seg button[aria-selected=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.cal-head{display:flex;align-items:center;gap:8px;margin-bottom:6px}
+.cal-head b{font-size:15px}
+.calnav{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:none;color:var(--ink);font-size:20px;cursor:pointer}
+.calnav:disabled{opacity:.3;cursor:default}
+.cal-sum{font-size:13.5px;color:var(--dim);margin-bottom:10px}
+.cal-sum b{color:var(--ink)}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cal .wh{text-align:center;font-size:12px;color:var(--dim);padding-bottom:2px}
+.cd{display:grid;justify-items:center;align-content:start;gap:1px;min-height:52px;padding:5px 0;border:1px solid var(--line);border-radius:12px;background:light-dark(#fff,#222924);color:var(--ink);cursor:pointer;font:500 13px "Noto Sans KR",sans-serif}
+.cal.week .cd{min-height:78px;padding-top:8px}
+.cd .wd{font-size:11.5px;color:var(--dim)}
+.cd .dn{font-weight:700}
+.cd .ds{font-size:13px;white-space:nowrap;font-weight:700}
+.cd.on{background:light-dark(#eef8f1,#1c2a21);border-color:light-dark(#bfe5cc,#2d4a37)}
+.cd.today{outline:2px solid var(--g);outline-offset:-2px}
+.cd.sel{background:#fff1bf;border-color:#f0d98a;color:#3a2a00}
+.cd:disabled{opacity:.35;cursor:default}
+.cal-day{margin-top:10px;background:var(--sub);border-radius:14px;padding:12px 14px;display:grid;gap:6px;font-size:14px}
+.cal-day .by{margin-left:4px}
+.tm{font-size:12px;color:var(--dim)}
 .week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;text-align:center;font-size:12px;color:var(--dim)}
 .week div span{display:block;margin:4px auto 0;width:30px;height:30px;border-radius:50%;background:var(--sub);line-height:30px;font-weight:800;color:var(--ink)}
 .week div.on span{background:var(--g);color:#fff}
@@ -148,64 +171,91 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .live.off{color:var(--dim)}.live.bad{color:var(--red)}
 .join{background:#e6f6ec;color:#1d4d31;border-radius:18px;padding:12px 14px;margin-top:14px;display:grid;gap:8px}
-/* ---------- 아이 화면 ---------- */
+/* ---------- 아이 화면 (휴대폰 2열 · 태블릿 3열, 가로 태블릿은 할 일 옆에 캐릭터) ---------- */
 body.kidmode{overflow:hidden}
 body.kidmode .wrap{display:none}
-#kid{display:none;position:fixed;inset:0;background:#2f8f57;color:#1d2420;overflow-y:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+#kid{display:none;position:fixed;inset:0;background:#2f8f57;color:#1d2420;overflow-y:auto;overflow-x:hidden;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:calc(12px + env(safe-area-inset-top,0px)) max(12px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px))}
 body.kidmode #kid{display:block}
-.k-in{max-width:1100px;margin:0 auto;display:grid;gap:16px}
-.k-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
-.k-tabs{display:flex;gap:8px;flex-wrap:wrap;flex:1}
-.k-tabs button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);color:#fff;border:3px solid transparent;border-radius:999px;padding:4px 16px 4px 6px;font:400 22px Jua,sans-serif;cursor:pointer;min-height:56px}
-.k-tabs button .mascot{width:44px;height:44px}
+.k-in{max-width:1180px;margin:0 auto;display:grid;gap:12px}
+.k-top{display:flex;align-items:center;gap:10px}
+.k-tabs{display:flex;gap:8px;overflow-x:auto;flex:1;scrollbar-width:none}
+.k-tabs button{flex:none;display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);color:#fff;border:3px solid transparent;border-radius:999px;padding:2px 14px 2px 4px;font:400 20px Jua,sans-serif;cursor:pointer;min-height:50px}
+.k-tabs button .mascot{width:40px;height:40px}
 .k-tabs button[aria-selected=true]{background:#fffaf0;color:#1d2420;border-color:#ffcf3a}
-.k-exit{position:relative;overflow:hidden;background:rgba(0,0,0,.18);color:#fff;border:0;border-radius:999px;height:48px;padding:0 18px;font:600 14px "Noto Sans KR",sans-serif;cursor:pointer;touch-action:none;margin-left:auto}
+.k-exit{flex:none;position:relative;overflow:hidden;background:rgba(0,0,0,.18);color:#fff;border:0;border-radius:999px;height:44px;padding:0 14px;font:600 13px "Noto Sans KR",sans-serif;cursor:pointer;touch-action:none;margin-left:auto}
 .k-exit i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,207,58,.55);pointer-events:none}
 .k-exit.hold i{width:100%;transition:width 1.5s linear}
 .k-exit span{position:relative}
-.k-hero{display:flex;align-items:center;gap:18px;background:#fffaf0;border-radius:32px;padding:14px 22px}
-.k-hero .mascot{width:clamp(96px,14vw,140px);height:clamp(96px,14vw,140px)}
-.k-say{font:400 clamp(26px,4vw,40px)/1.15 Jua,sans-serif;margin:0}
-.k-stars{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
-.k-stars i{width:clamp(28px,4vw,40px);height:clamp(28px,4vw,40px);border-radius:50%;background:#f0e8d6;display:grid;place-items:center;font-style:normal;font-size:clamp(16px,2.4vw,24px);color:#fff;transition:background .3s}
-.k-stars i.on{background:#ffb020}
-.k-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
-.k-card{position:relative;display:grid;justify-items:center;align-content:center;gap:10px;background:#fffaf0;border:0;border-radius:32px;padding:22px 12px 20px;min-height:220px;cursor:pointer;font:400 clamp(24px,3.2vw,30px)/1.2 Jua,sans-serif;color:#1d2420;box-shadow:inset 0 -8px 0 #e9dfc8;transition:transform .12s}
+.k-mode{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.k-mode button{height:clamp(52px,7vw,66px);border:0;border-radius:20px;background:rgba(255,255,255,.18);color:#fff;font:400 clamp(19px,2.8vw,26px) Jua,sans-serif;cursor:pointer;padding:0 4px}
+.k-mode button[aria-selected=true]{background:#ffcf3a;color:#3a2a00;box-shadow:inset 0 -5px 0 #f0b400}
+.k-body{display:grid;gap:12px}
+.k-hero{display:flex;align-items:center;gap:14px;background:#fffaf0;border-radius:28px;padding:10px 18px}
+.k-hero .mascot{width:clamp(76px,13vw,130px);height:clamp(76px,13vw,130px)}
+.k-say{font:400 clamp(22px,3.8vw,38px)/1.15 Jua,sans-serif;margin:0}
+.k-row{display:flex;gap:4px;flex-wrap:wrap;margin-top:6px}
+.k-row i{width:clamp(30px,4.6vw,44px);height:clamp(30px,4.6vw,44px);border-radius:50%;background:#f0e8d6;display:grid;place-items:center;font-style:normal;font-size:clamp(20px,3.2vw,30px);line-height:1}
+.k-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(min-width:640px){.k-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+@media(max-width:639px){.k-hero{padding:8px 14px}.k-hero .mascot{width:64px;height:64px}.k-card{min-height:150px!important;padding:10px 6px 12px}.k-card .pic{font-size:76px!important}}
+.k-card{position:relative;display:grid;justify-items:center;align-content:center;gap:6px;background:#fffaf0;border:0;border-radius:28px;padding:14px 8px 16px;min-height:clamp(168px,26vw,250px);cursor:pointer;font:400 clamp(19px,3vw,28px)/1.15 Jua,sans-serif;color:#1d2420;box-shadow:inset 0 -7px 0 #e9dfc8;transition:transform .12s}
 .k-card:active{transform:scale(.96)}
-.k-card .pic{font-size:clamp(64px,9vw,92px);line-height:1}
+.k-card .pic{font-size:clamp(84px,15vw,140px);line-height:1}
 .k-card .nm{text-align:center;word-break:keep-all}
-.k-card.done{background:#e7f6ec;box-shadow:inset 0 -8px 0 #bfe5cc;cursor:default}
-.k-card.done .pic{opacity:.45}
-.k-card .stamp{position:absolute;top:12px;right:12px;width:64px;height:64px;border-radius:50%;background:#2f8f57;color:#fff;display:grid;place-items:center;font-size:36px;transform:rotate(-12deg);box-shadow:0 4px 0 rgba(0,0,0,.12)}
-.k-card .who{font:600 15px "Noto Sans KR",sans-serif;color:#2f8f57}
+.k-card.done{background:#e7f6ec;box-shadow:inset 0 -7px 0 #bfe5cc;cursor:default}
+.k-card.done .pic{opacity:.4}
+.k-card .stamp{position:absolute;top:10px;right:10px;width:clamp(52px,8vw,72px);height:clamp(52px,8vw,72px);border-radius:50%;background:#fff;display:grid;place-items:center;font-size:clamp(34px,5.4vw,50px);transform:rotate(-12deg);box-shadow:0 4px 10px rgba(0,0,0,.15)}
+.k-card.pop .stamp{animation:kstick .45s}
+@keyframes kstick{0%{transform:scale(2.2) rotate(-30deg);opacity:0}70%{transform:scale(.9) rotate(-8deg);opacity:1}}
+.k-card .who{font:600 13px "Noto Sans KR",sans-serif;color:#2f8f57}
 .k-card.pop{animation:kpop .5s}
-@keyframes kpop{40%{transform:scale(1.08)}}
-.k-plus{position:absolute;top:30%;left:50%;transform:translateX(-50%);font:400 44px Jua,sans-serif;color:#f07a1a;pointer-events:none;animation:kplus 1s forwards}
-@keyframes kplus{to{transform:translate(-50%,-70px);opacity:0}}
+@keyframes kpop{40%{transform:scale(1.06)}}
+/* 태블릿 가로: 캐릭터를 왼쪽에, 할 일 6개를 오른쪽 한 화면에 */
+@media(min-width:960px) and (orientation:landscape){
+  .k-body{grid-template-columns:300px minmax(0,1fr);align-items:start}
+  .k-hero{flex-direction:column;text-align:center;padding:20px 16px;position:sticky;top:0}
+  .k-hero .mascot{width:180px;height:180px}
+  .k-hero .k-row{justify-content:center}
+  .k-card{min-height:calc((100svh - 230px) / 2);max-height:300px}
+  .k-card .pic{font-size:min(120px,13vh)}
+}
+.k-board{background:#fffaf0;border-radius:28px;padding:16px 18px}
+.k-board h3{font:400 clamp(24px,3.6vw,34px)/1.2 Jua,sans-serif;margin:0 0 10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.k-board h3 em{font-style:normal;color:#f07a1a}
+.k-slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(44px,8vw,64px),1fr));gap:6px}
+.k-slots i{aspect-ratio:1;border-radius:50%;border:3px dashed #e4d8bf;display:grid;place-items:center;font-style:normal;font-size:clamp(26px,5vw,42px);line-height:1}
+.k-slots i.on{border:0;background:#fff1bf}
+.k-more{font:500 15px "Noto Sans KR",sans-serif;color:#6c726b;margin-top:8px}
+.k-rws{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+@media(min-width:760px){.k-rws{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.k-rw{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center;background:#fffaf0;border-radius:28px;padding:14px 16px;box-shadow:inset 0 -7px 0 #e9dfc8}
+.k-rw .pic{grid-row:span 3;font-size:clamp(64px,11vw,92px);line-height:1}
+.k-rw b{font:400 clamp(21px,3vw,27px)/1.2 Jua,sans-serif;font-weight:400}
+.k-rw .k-slots{grid-template-columns:repeat(auto-fill,minmax(34px,1fr))}
+.k-rw .k-slots i{font-size:22px;border-width:2px}
+.k-rw small{font:600 15px "Noto Sans KR",sans-serif;color:#6c726b}
+.k-rw .meter{height:16px;border-radius:8px;background:#f0e8d6;overflow:hidden}
+.k-rw .meter i{display:block;height:100%;background:linear-gradient(90deg,#ffcf3a,#ff9b3d)}
+.k-rw.ready{background:#fff4cc;box-shadow:inset 0 -7px 0 #f0d98a}
+.k-rw.ready small{color:#b35c00;font-size:16px}
+.k-got{background:rgba(255,255,255,.14);color:#fff;border-radius:24px;padding:14px 18px;font:500 15px "Noto Sans KR",sans-serif}
+.k-got b{font:400 20px Jua,sans-serif;display:block;margin-bottom:4px}
+.k-pick{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(96px,17vw,150px),1fr));gap:10px}
+.k-pick button{display:grid;justify-items:center;gap:4px;background:#fff;border:4px solid transparent;border-radius:24px;padding:10px 4px;cursor:pointer;font:400 clamp(18px,2.6vw,22px) Jua,sans-serif;color:#1d2420}
+.k-pick button .mascot{width:clamp(72px,13vw,110px);height:clamp(72px,13vw,110px)}
+.k-pick button .em{font-size:clamp(48px,9vw,72px);line-height:1.1}
+.k-pick button[aria-checked=true]{border-color:#ffb020;background:#fff4cc}
+.k-plus{position:absolute;top:28%;left:50%;transform:translateX(-50%);font-size:56px;line-height:1;pointer-events:none;animation:kplus 1s forwards}
+@keyframes kplus{to{transform:translate(-50%,-80px) scale(1.3);opacity:0}}
 .k-party{position:fixed;inset:0;background:rgba(15,40,25,.72);display:grid;place-items:center;z-index:9;padding:24px}
-.k-party div{background:#fffaf0;border-radius:40px;padding:28px 36px;text-align:center;max-width:520px}
-.k-party .mascot{width:200px;height:200px}
-.k-party b{display:block;font:400 44px/1.15 Jua,sans-serif;margin:6px 0}
+.k-party div{background:#fffaf0;border-radius:40px;padding:24px 30px;text-align:center;max-width:520px}
+.k-party .mascot{width:min(200px,40vw);height:min(200px,40vw)}
+.k-party b{display:block;font:400 clamp(30px,6vw,44px)/1.15 Jua,sans-serif;margin:6px 0}
 .k-party span{font:500 17px "Noto Sans KR",sans-serif;color:#6c726b}
 .k-party i{position:fixed;width:14px;height:14px;border-radius:3px;top:-20px;animation:kfall 2.4s linear forwards}
 @keyframes kfall{to{transform:translateY(110vh) rotate(540deg)}}
-.k-mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.k-mode button{height:64px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font:400 26px Jua,sans-serif;cursor:pointer}
-.k-mode button[aria-selected=true]{background:#ffcf3a;color:#3a2a00;box-shadow:inset 0 -5px 0 #f0b400}
-.k-pts{display:flex;align-items:center;gap:16px;background:#fffaf0;border-radius:32px;padding:18px 24px}
-.k-pts b{font:400 clamp(44px,7vw,64px)/1 Jua,sans-serif;color:#f07a1a}
-.k-pts span{font:400 clamp(22px,3vw,28px)/1.2 Jua,sans-serif}
-.k-rw{display:grid;justify-items:center;gap:10px;background:#fffaf0;border-radius:32px;padding:22px 18px 20px;text-align:center;font:400 clamp(22px,3vw,28px)/1.2 Jua,sans-serif;box-shadow:inset 0 -8px 0 #e9dfc8}
-.k-rw .pic{font-size:clamp(60px,8vw,84px);line-height:1}
-.k-rw .meter{width:100%;height:18px;border-radius:9px;background:#f0e8d6;overflow:hidden}
-.k-rw .meter i{display:block;height:100%;background:linear-gradient(90deg,#ffcf3a,#ff9b3d);border-radius:9px}
-.k-rw small{font:600 16px "Noto Sans KR",sans-serif;color:#6c726b}
-.k-rw.ready{background:#fff4cc;box-shadow:inset 0 -8px 0 #f0d98a}
-.k-rw.ready small{color:#b35c00}
-.k-got{background:rgba(255,255,255,.14);color:#fff;border-radius:24px;padding:14px 18px;font:500 15px "Noto Sans KR",sans-serif}
-.k-got b{font:400 20px Jua,sans-serif;display:block;margin-bottom:4px}
 .kidbtn{width:100%;margin-top:4px;height:52px;border:0;border-radius:16px;background:#2f8f57;color:#fff;font:400 20px Jua,sans-serif;cursor:pointer}
-@media(prefers-reduced-motion:reduce){.k-card.pop,.k-plus,.k-party i{animation:none}}
+@media(prefers-reduced-motion:reduce){.k-card.pop,.k-plus,.k-party i,.k-card .stamp{animation:none}}
 </style>
 </head>
 <body>
@@ -410,39 +460,47 @@ function bindPicker(save) {
 const gift = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07a1a"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#ff9b3d"/><rect x="11" y="7" width="2" height="14" fill="#ffcf3a"/><path d="M12 7 C9 2 5 4 7 7Z M12 7 C15 2 19 4 17 7Z" fill="#ffcf3a"/></svg>`;
 
 /* ---------- 아이 화면: 이 기기에서 켜 두면 다시 열어도 아이 화면으로 시작해요 ---------- */
+// 점수는 아이에게 "칭찬 스티커"로 보여 줘요: 했어요 1번 = 스티커 1장 = 10점
 const MODE_KEY = "haenaem-mode";
 let kidMode = (() => { try { return localStorage.getItem(MODE_KEY) === "kid"; } catch (e) { return false; } })();
 let kidPop = null, partyShown = "", kidTab = "todo";
+const STICKERS = ["❤️","⭐","🦖","🐳","🚗","🚂","🌸","🍓","🐶","🌈","🦄","⚽"];
+const STICKER_OF = {sprout: "🌱", dino: "🦖", whale: "🐳", car: "🚗", train: "🚂"};
+const stickerOf = K => K.sticker || STICKER_OF[K.mascot] || "⭐";
+const PER = 10, stickers = () => Math.max(0, Math.floor(points() / PER)), needSt = r => Math.max(1, Math.ceil(r.cost / PER));
 const RPIC = [["간식|과자|쿠키","🍪"],["아이스크림","🍦"],["사탕|젤리","🍬"],["놀이터|미끄럼","🛝"],["책","📚"],["영화|만화|티비|TV","🎬"],["장난감|레고","🧸"],["공원|소풍|나들이","🌳"],["게임","🎮"],["수영","🏊"],["자전거","🚲"],["캠핑","⛺"],["케이크|빵","🍰"]];
 const rpicOf = t => (RPIC.find(([k]) => new RegExp(k).test(t)) || [, "🎁"])[1];
 function setKidMode(on) { kidMode = on; try { on ? localStorage.setItem(MODE_KEY, "kid") : localStorage.removeItem(MODE_KEY); } catch (e) {} draw(); scrollTo(0, 0); }
 function enterKid() {
   // 이 기기에 이름표가 없으면 아이 이름으로: 아이가 누른 체크가 "[도하] 체크"로 남아요
   if (!P.roles?.[me]) S.profile({roles: {[me]: kid().name}}).catch(() => {});
-  setKidMode(true);
+  kidTab = "todo"; setKidMode(true);
 }
+const slots = (n, have, st) => `<div class="k-slots">${Array.from({length: n}, (_, i) => `<i class="${i < have ? "on" : ""}">${i < have ? st : ""}</i>`).join("")}</div>`;
 function drawKid() {
-  const K = kid(), kids = kidsOf(), b = band(months(K.birth)), td = today();
+  const K = kid(), kids = kidsOf(), b = band(months(K.birth)), td = today(), st = stickerOf(K);
   const tasks = [...b.tasks.map(x => x.t), ...(K.custom || [])];
   const doneMap = Object.fromEntries(myCH().filter(c => c.date === td).map(c => [c.task, c]));
   const done = tasks.filter(t => doneMap[t]).length, total = tasks.length, M = MASCOTS[mk()];
   const say = done === 0 ? M.hi : done >= total ? M.end : M.go(total - done);
+  const tabs = [["todo", "오늘 할 일"], ["board", "스티커판"], ["me", "꾸미기"]];
   const el = document.getElementById("kid");
   el.innerHTML = `<div class="k-in">
     <div class="k-top">
       <div class="k-tabs" role="tablist" aria-label="아이 고르기">${kids.length > 1 ? kids.map(k => `<button type="button" role="tab" aria-selected="${k.id === K.id}" data-kkid="${esc(k.id)}">${mascot(1, false, MASCOTS[k.mascot] ? k.mascot : "sprout")}${esc(k.name)}</button>`).join("") : ""}</div>
       <button class="k-exit" type="button" id="kExit" aria-label="부모 화면으로, 길게 누르세요"><i></i><span>부모 화면 · 길게 누르기</span></button>
     </div>
-    <div class="k-mode" role="tablist"><button type="button" role="tab" aria-selected="${kidTab === "todo"}" data-ktab="todo">오늘 할 일</button><button type="button" role="tab" aria-selected="${kidTab === "reward"}" data-ktab="reward">보상</button></div>
-    ${kidTab === "reward" ? kidRewards(K) : `<div class="k-hero">${mascot(total ? done / total : 0, !!kidPop)}<div><p class="k-say">${esc(say)}</p>
-      <div class="k-stars" aria-label="${total}개 중 ${done}개 했어요">${tasks.map((t, i) => `<i class="${i < done ? "on" : ""}">${i < done ? "★" : ""}</i>`).join("")}</div></div></div>
-    <div class="k-grid">${tasks.map((t, i) => { const d = doneMap[t]; return `
-      <button type="button" class="k-card ${d ? "done" : ""} ${kidPop === t ? "pop" : ""}" data-kdo="${i}" ${d ? 'aria-disabled="true"' : ""} aria-label="${esc(t)}${d ? ", 했어요" : ""}">
-        <span class="pic" aria-hidden="true">${picOf(t)}</span><span class="nm">${esc(t)}</span>
-        ${d ? `<span class="stamp" aria-hidden="true">✓</span><span class="who">${esc(label(d.by))} · ${hm(d.at)}</span>` : ""}
-        ${kidPop === t ? `<span class="k-plus" aria-hidden="true">+10</span>` : ""}</button>`; }).join("")}</div>`}
+    <div class="k-mode" role="tablist">${tabs.map(([k, n]) => `<button type="button" role="tab" aria-selected="${kidTab === k}" data-ktab="${k}">${n}</button>`).join("")}</div>
+    ${kidTab === "board" ? kidBoard(K, st) : kidTab === "me" ? kidMe(K, st) : `<div class="k-body">
+      <div class="k-hero">${mascot(total ? done / total : 0, !!kidPop)}<div><p class="k-say">${esc(say)}</p>
+        <div class="k-row" aria-label="오늘 스티커 ${done}개">${tasks.map((t, i) => `<i>${i < done ? st : ""}</i>`).join("")}</div></div></div>
+      <div class="k-grid">${tasks.map((t, i) => { const d = doneMap[t]; return `
+        <button type="button" class="k-card ${d ? "done" : ""} ${kidPop === t ? "pop" : ""}" data-kdo="${i}" ${d ? 'aria-disabled="true"' : ""} aria-label="${esc(t)}${d ? ", 했어요" : ""}">
+          <span class="pic" aria-hidden="true">${picOf(t)}</span><span class="nm">${esc(t)}</span>
+          ${d ? `<span class="stamp" aria-hidden="true">${st}</span><span class="who">${esc(label(d.by))} · ${hm(d.at)}</span>` : ""}
+          ${kidPop === t ? `<span class="k-plus" aria-hidden="true">${st}</span>` : ""}</button>`; }).join("")}</div></div>`}
   </div>`;
-  el.querySelectorAll("[data-ktab]").forEach(x => x.onclick = () => { kidTab = x.dataset.ktab; drawKid(); scrollTo(0, 0); el.scrollTop = 0; });
+  el.querySelectorAll("[data-ktab]").forEach(x => x.onclick = () => { kidTab = x.dataset.ktab; drawKid(); el.scrollTop = 0; });
   const popped = kidPop; kidPop = null;
   el.querySelectorAll("[data-kkid]").forEach(x => x.onclick = () => { setKid(x.dataset.kkid); drawKid(); });
   el.querySelectorAll("[data-kdo]").forEach(x => x.onclick = () => {
@@ -450,6 +508,8 @@ function drawKid() {
     if (doneMap[t]) return;
     kidPop = t; S.check(t).catch(e => { kidPop = null; fail(e); });
   });
+  el.querySelectorAll("[data-kmas]").forEach(x => x.onclick = () => updateKid(K.id, {mascot: x.dataset.kmas}).catch(fail));
+  el.querySelectorAll("[data-kst]").forEach(x => x.onclick = () => updateKid(K.id, {sticker: x.dataset.kst}).catch(fail));
   // 길게 눌러야 나가요 (1.5초)
   const ex = document.getElementById("kExit"); let hold;
   const stop = () => { clearTimeout(hold); ex.classList.remove("hold"); };
@@ -460,23 +520,67 @@ function drawKid() {
   const key = K.id + td;
   if (popped && total && done >= total && partyShown !== key) { partyShown = key; party(K, M); }
 }
-function kidRewards(K) {
-  const pts = points(), rewards = [...(P.rewards || [])].sort((a, z) => a.cost - z.cost);
+function kidBoard(K, st) {
+  const have = stickers(), rewards = [...(P.rewards || [])].sort((a, z) => a.cost - z.cost);
+  const goal = Math.max(10, Math.ceil((have + 1) / 10) * 10), shown = Math.min(goal, 60);
   const got = myRD().sort((a, z) => z.at - a.at).slice(0, 5);
-  return `<div class="k-pts">${mascot(1, false)}<div><span>${esc(K.name)} 점수</span><br><b>${pts}점</b></div></div>
-    <div class="k-grid">${rewards.map(r => { const need = r.cost - pts, ok = need <= 0; return `
-      <div class="k-rw ${ok ? "ready" : ""}"><span class="pic" aria-hidden="true">${rpicOf(r.t)}</span><span>${esc(r.t)}</span>
-        <div class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pts) / r.cost * 100)}%"></i></div>
-        <small>${ok ? "받을 수 있어요! 엄마·아빠에게 말해요" : `${need}점 더 모으면 돼요 (${r.cost}점)`}</small></div>`; }).join("") || `<div class="k-rw"><span class="pic">🎁</span><span>아직 보상이 없어요</span><small>엄마·아빠가 보상을 만들어 줄 거예요</small></div>`}</div>
+  return `<div class="k-board"><h3>${esc(K.name)} 스티커 <em>${have}장</em></h3>${slots(shown, have, st)}
+      ${have > shown ? `<p class="k-more">그리고 ${have - shown}장 더!</p>` : ""}</div>
+    <div class="k-rws">${rewards.map(r => { const n = needSt(r), ok = have >= n; return `
+      <div class="k-rw ${ok ? "ready" : ""}"><span class="pic" aria-hidden="true">${rpicOf(r.t)}</span><b>${esc(r.t)}</b>
+        ${n <= 12 ? slots(n, have, st) : `<div class="meter" aria-hidden="true"><i style="width:${Math.min(100, have / n * 100)}%"></i></div>`}
+        <small>${ok ? "다 모았어요! 엄마·아빠에게 말해요" : `스티커 ${n}장 모으면 받아요 · ${n - have}장 남았어요`}</small></div>`; }).join("") || `<div class="k-rw"><span class="pic">🎁</span><b>아직 보상이 없어요</b><small>엄마·아빠가 만들어 줄 거예요</small></div>`}</div>
     ${got.length ? `<div class="k-got"><b>받은 보상</b>${got.map(r => `${rpicOf(r.t)} ${esc(r.t)} · ${dayLabel(r.at)}`).join("<br>")}</div>` : ""}`;
+}
+function kidMe(K, st) {
+  return `<div class="k-board"><h3>내 친구 고르기</h3>
+      <div class="k-pick" role="radiogroup" aria-label="내 친구">${Object.entries(MASCOTS).map(([k, m]) => `<button type="button" role="radio" aria-checked="${(K.mascot || "sprout") === k}" data-kmas="${k}">${mascot(1, false, k)}${m.name}</button>`).join("")}</div></div>
+    <div class="k-board"><h3>내 스티커 고르기</h3>
+      <div class="k-pick" role="radiogroup" aria-label="내 스티커">${[...new Set([st, ...STICKERS])].map(e => `<button type="button" role="radio" aria-checked="${e === st}" aria-label="스티커 ${e}" data-kst="${e}"><span class="em">${e}</span></button>`).join("")}</div></div>`;
 }
 function party(K, M) {
   const d = document.createElement("div"); d.className = "k-party";
   const colors = ["#ffcf3a", "#ff6b6b", "#3a86e8", "#3fb36d", "#ff9b3d", "#c06bff"];
   d.innerHTML = Array.from({length: 40}, (_, i) => `<i style="left:${(i * 37) % 100}vw;background:${colors[i % 6]};animation-delay:${(i % 10) * .12}s"></i>`).join("") +
-    `<div>${mascot(1, true, MASCOTS[K.mascot] ? K.mascot : "sprout")}<b>${esc(K.name)}, ${esc(M.end)}</b><span>화면을 누르면 닫혀요</span></div>`;
+    `<div>${mascot(1, true, MASCOTS[K.mascot] ? K.mascot : "sprout")}<b>${esc(K.name)}, ${esc(M.end)}</b><span>오늘 스티커 ${esc(stickerOf(K))} 다 모았어요! 화면을 누르면 닫혀요</span></div>`;
   d.onclick = () => d.remove();
   document.body.appendChild(d);
+}
+
+/* ---------- 달력: 주간·월간으로 날마다 모은 스티커, 날짜를 누르면 그날 한 일 ---------- */
+let calView = "week", calOff = 0, selDay = null;
+function calendar(st) {
+  const c = counts(), td = today(), wk = ["일","월","화","수","목","금","토"];
+  let days, title, lead = 0;
+  if (calView === "week") {
+    const s0 = new Date(); s0.setHours(12, 0, 0, 0); s0.setDate(s0.getDate() - s0.getDay() + calOff * 7);
+    days = Array.from({length: 7}, (_, i) => { const d = new Date(s0); d.setDate(s0.getDate() + i); return d; });
+    title = `${days[0].getMonth() + 1}월 ${days[0].getDate()}일 ~ ${days[6].getMonth() + 1}월 ${days[6].getDate()}일`;
+  } else {
+    const f = new Date(); f.setHours(12, 0, 0, 0); f.setDate(1); f.setMonth(f.getMonth() + calOff);
+    lead = f.getDay();
+    days = Array.from({length: new Date(f.getFullYear(), f.getMonth() + 1, 0).getDate()}, (_, i) => new Date(f.getFullYear(), f.getMonth(), i + 1, 12));
+    title = `${f.getFullYear()}년 ${f.getMonth() + 1}월`;
+  }
+  const keys = days.map(ymd), tot = keys.reduce((a, k) => a + (c[k] || 0), 0), act = keys.filter(k => c[k]).length;
+  const cnt = {}; myCH().filter(x => keys.includes(x.date)).forEach(x => cnt[x.task] = (cnt[x.task] || 0) + 1);
+  const top = Object.entries(cnt).sort((a, z) => z[1] - a[1])[0];
+  const cell = d => { const k = ymd(d), n = c[k] || 0;
+    return `<button type="button" class="cd ${n ? "on" : ""} ${k === td ? "today" : ""} ${k === selDay ? "sel" : ""}" data-day="${k}" ${k > td ? "disabled" : ""} aria-label="${d.getMonth() + 1}월 ${d.getDate()}일 스티커 ${n}장">
+      ${calView === "week" ? `<span class="wd">${wk[d.getDay()]}</span>` : ""}<span class="dn">${d.getDate()}</span><span class="ds">${n ? `${st}${n}` : ""}</span></button>`; };
+  let detail = "";
+  if (selDay && keys.includes(selDay)) {
+    const dc = myCH().filter(x => x.date === selDay).sort((a, z) => a.at - z.at), dr = myRD().filter(x => ymd(new Date(x.at)) === selDay);
+    detail = `<div class="cal-day"><b>${+selDay.slice(5, 7)}월 ${+selDay.slice(8)}일 · ${st} ${dc.length}장</b>
+      ${dc.map(x => `<div>${picOf(x.task)} ${esc(x.task)} ${tag(x.by)} <span class="tm">${hm(x.at)}</span></div>`).join("") || `<div class="tm">이날은 체크한 일이 없어요</div>`}
+      ${dr.map(x => `<div>${rpicOf(x.t)} 보상 · ${esc(x.t)} ${tag(x.by)} <span class="tm">${hm(x.at)}</span></div>`).join("")}</div>`;
+  }
+  return `<div class="cal-head"><button type="button" class="calnav" data-calnav="-1" aria-label="이전">‹</button><b>${title}</b>
+      <button type="button" class="calnav" data-calnav="1" aria-label="다음" ${calOff >= 0 ? "disabled" : ""}>›</button>
+      ${calOff ? `<button type="button" class="mini" data-calnav="0">오늘</button>` : ""}</div>
+    <div class="cal-sum">${st} 스티커 <b>${tot}장</b> · <b>${act}일</b> 해냄${top ? ` · 가장 많이 한 일 <b>${esc(top[0])}</b> ${top[1]}번` : ""}</div>
+    <div class="cal ${calView}">${calView === "month" ? wk.map(w => `<span class="wh">${w}</span>`).join("") + "<span></span>".repeat(lead) : ""}${days.map(cell).join("")}</div>
+    ${detail || `<p class="tm" style="margin:8px 0 0;font-size:13px">날짜를 누르면 그날 한 일과 누가 체크했는지 보여요.</p>`}`;
 }
 
 /* ---------- views ---------- */
@@ -498,13 +602,11 @@ function draw() {
   if (!P) { kidMode = false; document.body.classList.remove("kidmode"); app.innerHTML = onboarding(); bindSetup(); guide(band(36)); return; }
   document.body.classList.toggle("kidmode", kidMode);
   if (kidMode) { drawKid(); return; }
-  const K = kid(), kids = kidsOf(), m = months(K.birth), b = band(m), custom = K.custom || [], tasks = [...b.tasks, ...custom.map(customSay)], picks = tasks.map(x => x.t), td = today();
+  const K = kid(), st = stickerOf(K), kids = kidsOf(), m = months(K.birth), b = band(m), custom = K.custom || [], tasks = [...b.tasks, ...custom.map(customSay)], picks = tasks.map(x => x.t), td = today();
   const doneMap = Object.fromEntries(myCH().filter(c => c.date === td).map(c => [c.task, c]));
   const dayDone = k => { const kb = band(months(k.birth)), ts = [...kb.tasks.map(x => x.t), ...(k.custom || [])], dn = new Set(myCH(k).filter(c => c.date === td).map(c => c.task)); return [ts.filter(t => dn.has(t)).length, ts.length]; };
   const done = picks.filter(t => doneMap[t]).length, total = picks.length, pts = points();
   const age = m >= 36 ? `${Math.floor(m / 12)}살 · ${m}개월` : `${m}개월`;
-  const c = counts(), wk = ["일","월","화","수","목","금","토"];
-  const week = Array.from({length: 7}, (_, i) => { const d = new Date(Date.now() - (6 - i) * DAY), k = ymd(d); return `<div class="${c[k] ? "on" : ""} ${i === 6 ? "today" : ""}">${wk[d.getDay()]}<span>${c[k] || ""}</span></div>`; }).join("");
   const rewards = P.rewards || [];
   const log = [...myCH().map(x => ({...x, k: "c"})), ...myRD().map(x => ({...x, k: "r"}))].sort((a, z) => z.at - a.at).slice(0, 12);
   const M = MASCOTS[mk()], msg = done === 0 ? M.hi : done >= total ? M.end : M.go(total - done);
@@ -531,25 +633,26 @@ function draw() {
 </form>${shareBox()}` : ""}
     <div class="msg">${msg}</div>
     <div class="bar"><div class="track"><div class="fill" style="width:${total ? done / total * 100 : 0}%"></div></div><span class="cnt">${done} / ${total} 완료</span></div>
-    <div class="stats"><div class="stat"><b>${pts}</b><span>쓸 수 있는 점수</span></div><div class="stat"><b>${streak()}일</b><span>연속 해냄</span></div><div class="stat"><b>${myCH().length}개</b><span>지금까지</span></div></div>
+    <div class="stats"><div class="stat"><b>${st} ${stickers()}장</b><span>모은 스티커</span></div><div class="stat"><b>${streak()}일</b><span>연속 해냄</span></div><div class="stat"><b>${myCH().length}개</b><span>지금까지</span></div></div>
     <button class="kidbtn" type="button" id="toKid">${esc(K.name)}에게 아이 화면 보여 주기</button>
     <h2>오늘 꼭 해요 ${total - done > 0 ? `<span class="pill">${total - done}개 남음</span>` : ""}</h2>
     <p class="lead">${b.name}에 맞는 할 일이에요. 아이에게 말로 제안하고, 해내면 함께 “했어요”를 눌러요.</p>
     <div class="list">${tasks.map((x, i) => { const d = doneMap[x.t], ci = custom.indexOf(x.t); return `
       <div class="task ${d ? "done" : ""}"><span class="dot"></span><div class="t"><b>${esc(x.t)}</b>
-        <div class="meta">${d ? `${tag(d.by)}<span class="tm">${hm(d.at)} 체크</span>` : `<i>+10</i>`}</div>
+        <div class="meta">${d ? `${tag(d.by)}<span class="tm">${hm(d.at)} 체크</span>` : `<i>${st} +1</i>`}</div>
         <p class="say ${d ? "praise" : ""}"><span>${d ? "칭찬해 주세요" : "이렇게 말해 보세요"}</span>“${esc(d ? x.praise : x.say)}”</p></div>
       <div class="acts">${d ? `<button class="did undo" data-undo="${esc(d.id)}">취소</button>` : `<button class="did" data-do="${i}">했어요</button>`}
       ${ci >= 0 && !d ? `<button class="x" data-cdel="${ci}" aria-label="${esc(x.t)} 삭제">×</button>` : ""}</div></div>`; }).join("")}</div>
     <form class="add" id="addForm"><input id="newT" placeholder="우리 집 할 일 더하기" maxlength="20" aria-label="새 할 일"><button type="submit">추가</button></form>
-    <div class="h2row"><h2>점수로 받는 보상</h2><button id="editRw" type="button">${editRw ? "완료" : "편집"}</button></div>
-    <div class="rewards">${rewards.map((r, i) => { const need = r.cost - pts; return `
-      <div class="rw"><span class="gift">${gift}</span><div class="t"><b>${esc(r.t)}</b><span>${r.cost}점${need > 0 && !editRw ? ` · ${need}점 더 모으면 돼요` : ""}</span></div>
+    <div class="h2row"><h2>스티커로 받는 보상</h2><button id="editRw" type="button">${editRw ? "완료" : "편집"}</button></div>
+    <div class="rewards">${rewards.map((r, i) => { const need = needSt(r) - stickers(); return `
+      <div class="rw"><span class="gift">${gift}</span><div class="t"><b>${esc(r.t)}</b><span>${st} 스티커 ${needSt(r)}장${need > 0 && !editRw ? ` · ${need}장 더 모으면 돼요` : ""}</span></div>
       ${editRw ? `<button class="x" data-rwdel="${i}" aria-label="${esc(r.t)} 삭제">×</button>` : `<button class="did ${sure === i ? "sure" : ""}" data-get="${i}" ${need > 0 ? "disabled" : ""}>${sure === i ? "정말 받을까요?" : "받기"}</button>`}</div>`; }).join("") || `<p style="color:var(--dim);margin:0;font-size:14px">편집을 눌러 보상을 만들어 주세요.</p>`}</div>
-    ${editRw ? `<form class="add" id="rwForm"><input id="rwT" placeholder="보상 이름" maxlength="20" required aria-label="보상 이름"><input id="rwC" class="cost" type="number" min="10" step="10" placeholder="점수" required aria-label="필요한 점수"><button type="submit">추가</button></form>` : ""}
-    <h2>이번 주</h2><div class="week">${week}</div>
+    ${editRw ? `<form class="add" id="rwForm"><input id="rwT" placeholder="보상 이름" maxlength="20" required aria-label="보상 이름"><input id="rwC" class="cost" type="number" min="1" step="1" inputmode="numeric" placeholder="스티커" required aria-label="필요한 스티커 수"><button type="submit">추가</button></form>` : ""}
+    <div class="h2row"><h2>달력</h2><div class="seg" role="tablist">${[["week","주간"],["month","월간"]].map(([k, n]) => `<button type="button" role="tab" aria-selected="${calView === k}" data-cal="${k}">${n}</button>`).join("")}</div></div>
+    ${calendar(st)}
     <h2>최근 기록</h2>
-    <ul class="log">${log.map(x => `<li>${tag(x.by)}<div>${x.k === "c" ? `${esc(x.task)} 체크` : `보상 · ${esc(x.t)}`}<small>${dayLabel(x.at)} ${hm(x.at)}</small></div><span class="pt ${x.k === "c" ? "plus" : "minus"}">${x.k === "c" ? "+10" : "−" + esc(x.cost)}${x.k === "r" ? `<button class="unrd ${unSure === x.id ? "sure" : ""}" type="button" data-unrd="${esc(x.id)}">${unSure === x.id ? "정말 취소?" : "취소"}</button>` : ""}</span></li>`).join("") || `<li style="grid-template-columns:1fr;color:var(--dim)">아직 기록이 없어요. 첫 "했어요"를 눌러 보세요.</li>`}</ul>
+    <ul class="log">${log.map(x => `<li>${tag(x.by)}<div>${x.k === "c" ? `${esc(x.task)} 체크` : `보상 · ${esc(x.t)}`}<small>${dayLabel(x.at)} ${hm(x.at)}</small></div><span class="pt ${x.k === "c" ? "plus" : "minus"}">${x.k === "c" ? `${st} +1` : `${st} −${needSt(x)}`}${x.k === "r" ? `<button class="unrd ${unSure === x.id ? "sure" : ""}" type="button" data-unrd="${esc(x.id)}">${unSure === x.id ? "정말 취소?" : "취소"}</button>` : ""}</span></li>`).join("") || `<li style="grid-template-columns:1fr;color:var(--dim)">아직 기록이 없어요. 첫 "했어요"를 눌러 보세요.</li>`}</ul>
     <p class="status">${liveTag()}</p>`;
   hopNext = false;
   bind(b, rewards, picks, custom, K);
@@ -590,20 +693,23 @@ function bind(b, rewards, picks, custom, K) {
   if (kd) kd.onclick = () => { if (!delSure) { delSure = true; return draw(); }
     delSure = false; open = false; const rest = kidsOf().filter(k => k.id !== K.id); setKid(rest[0].id);
     saveKids(rest).then(() => toast(`${K.name}을(를) 목록에서 뺐어요`), fail); };
-  q("[data-do]").forEach(el => el.onclick = () => { const t = picks[+el.dataset.do]; hopNext = true; S.check(t).then(() => toast(`+10점! ${t}`), fail); });
+  q("[data-do]").forEach(el => el.onclick = () => { const t = picks[+el.dataset.do]; hopNext = true; S.check(t).then(() => toast(`${stickerOf(K)} 스티커 1장! ${t}`), fail); });
   q("[data-undo]").forEach(el => el.onclick = () => {
     // 보상에 이미 쓴 점수는 되돌릴 수 없게: 취소하면 점수가 0 밑으로 내려가는 경우 막아요
-    if (points() < 10) return toast("이미 보상에 쓴 점수라 취소할 수 없어요. 최근 기록에서 보상을 먼저 취소해 주세요");
+    if (points() < PER) return toast("이미 보상에 쓴 스티커라 취소할 수 없어요. 최근 기록에서 보상을 먼저 취소해 주세요");
     S.uncheck(el.dataset.undo).catch(fail);
   });
   q("[data-unrd]").forEach(el => el.onclick = () => {
     const id = el.dataset.unrd;
     if (unSure !== id) { unSure = id; draw(); clearTimeout(bind.u); bind.u = setTimeout(() => { unSure = null; draw(); }, 4000); return; }
     unSure = null; const r = RD.find(x => x.id === id);
-    S.unredeem(id).then(() => toast(`${r ? r.t + " " : ""}보상을 취소했어요. +${r ? r.cost : 0}점`), fail);
+    S.unredeem(id).then(() => toast(`${r ? r.t + " " : ""}보상을 취소했어요. 스티커 ${r ? needSt(r) : 0}장이 돌아왔어요`), fail);
   });
   q("[data-cdel]").forEach(el => el.onclick = () => updateKid(K.id, {custom: custom.filter((_, i) => i !== +el.dataset.cdel)}).catch(fail));
   document.getElementById("toKid").onclick = () => enterKid();
+  q("[data-cal]").forEach(el => el.onclick = () => { calView = el.dataset.cal; calOff = 0; selDay = null; draw(); });
+  q("[data-calnav]").forEach(el => el.onclick = () => { const v = +el.dataset.calnav; calOff = v ? Math.min(0, calOff + v) : 0; selDay = null; draw(); });
+  q("[data-day]").forEach(el => el.onclick = () => { selDay = selDay === el.dataset.day ? null : el.dataset.day; draw(); });
   q("[data-role]").forEach(el => el.onclick = () => S.profile({roles: {[me]: el.dataset.role}}).catch(fail));
   document.getElementById("addForm").onsubmit = e => { e.preventDefault(); const v = document.getElementById("newT").value.trim(); if (!v) return;
     if (picks.includes(v)) return toast("이미 있는 할 일이에요");
@@ -614,11 +720,11 @@ function bind(b, rewards, picks, custom, K) {
   q("[data-get]").forEach(el => el.onclick = () => {
     const i = +el.dataset.get, r = rewards[i];
     if (sure !== i) { sure = i; draw(); clearTimeout(bind.t); bind.t = setTimeout(() => { sure = null; draw(); }, 4000); return; }
-    sure = null; if (points() < r.cost) return toast("점수가 모자라요");
-    S.redeem(r).then(() => toast(`${r.t} 받았어요! −${r.cost}점`), fail);
+    sure = null; if (stickers() < needSt(r)) return toast("스티커가 모자라요");
+    S.redeem(r).then(() => toast(`${r.t} 받았어요! 스티커 ${needSt(r)}장 사용`), fail);
   });
   const rf = document.getElementById("rwForm");
-  if (rf) rf.onsubmit = e => { e.preventDefault(); const t = document.getElementById("rwT").value.trim(), cost = Math.max(10, Math.round(+document.getElementById("rwC").value || 0));
+  if (rf) rf.onsubmit = e => { e.preventDefault(); const t = document.getElementById("rwT").value.trim(), cost = Math.max(1, Math.round(+document.getElementById("rwC").value || 0)) * PER;
     if (t) S.profile({rewards: [...rewards, {t, cost}]}).catch(fail); };
   bindShare();
   if (open) bindPicker(true);
