@@ -148,9 +148,68 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .live::before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
 .live.off{color:var(--dim)}.live.bad{color:var(--red)}
 .join{background:#e6f6ec;color:#1d4d31;border-radius:18px;padding:12px 14px;margin-top:14px;display:grid;gap:8px}
+/* ---------- 아이 화면 ---------- */
+body.kidmode{overflow:hidden}
+body.kidmode .wrap{display:none}
+#kid{display:none;position:fixed;inset:0;background:#2f8f57;color:#1d2420;overflow-y:auto;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;padding:calc(16px + env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+body.kidmode #kid{display:block}
+.k-in{max-width:1100px;margin:0 auto;display:grid;gap:16px}
+.k-top{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.k-tabs{display:flex;gap:8px;flex-wrap:wrap;flex:1}
+.k-tabs button{display:flex;align-items:center;gap:6px;background:rgba(255,255,255,.18);color:#fff;border:3px solid transparent;border-radius:999px;padding:4px 16px 4px 6px;font:400 22px Jua,sans-serif;cursor:pointer;min-height:56px}
+.k-tabs button .mascot{width:44px;height:44px}
+.k-tabs button[aria-selected=true]{background:#fffaf0;color:#1d2420;border-color:#ffcf3a}
+.k-exit{position:relative;overflow:hidden;background:rgba(0,0,0,.18);color:#fff;border:0;border-radius:999px;height:48px;padding:0 18px;font:600 14px "Noto Sans KR",sans-serif;cursor:pointer;touch-action:none;margin-left:auto}
+.k-exit i{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(255,207,58,.55);pointer-events:none}
+.k-exit.hold i{width:100%;transition:width 1.5s linear}
+.k-exit span{position:relative}
+.k-hero{display:flex;align-items:center;gap:18px;background:#fffaf0;border-radius:32px;padding:14px 22px}
+.k-hero .mascot{width:clamp(96px,14vw,140px);height:clamp(96px,14vw,140px)}
+.k-say{font:400 clamp(26px,4vw,40px)/1.15 Jua,sans-serif;margin:0}
+.k-stars{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.k-stars i{width:clamp(28px,4vw,40px);height:clamp(28px,4vw,40px);border-radius:50%;background:#f0e8d6;display:grid;place-items:center;font-style:normal;font-size:clamp(16px,2.4vw,24px);color:#fff;transition:background .3s}
+.k-stars i.on{background:#ffb020}
+.k-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.k-card{position:relative;display:grid;justify-items:center;align-content:center;gap:10px;background:#fffaf0;border:0;border-radius:32px;padding:22px 12px 20px;min-height:220px;cursor:pointer;font:400 clamp(24px,3.2vw,30px)/1.2 Jua,sans-serif;color:#1d2420;box-shadow:inset 0 -8px 0 #e9dfc8;transition:transform .12s}
+.k-card:active{transform:scale(.96)}
+.k-card .pic{font-size:clamp(64px,9vw,92px);line-height:1}
+.k-card .nm{text-align:center;word-break:keep-all}
+.k-card.done{background:#e7f6ec;box-shadow:inset 0 -8px 0 #bfe5cc;cursor:default}
+.k-card.done .pic{opacity:.45}
+.k-card .stamp{position:absolute;top:12px;right:12px;width:64px;height:64px;border-radius:50%;background:#2f8f57;color:#fff;display:grid;place-items:center;font-size:36px;transform:rotate(-12deg);box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.k-card .who{font:600 15px "Noto Sans KR",sans-serif;color:#2f8f57}
+.k-card.pop{animation:kpop .5s}
+@keyframes kpop{40%{transform:scale(1.08)}}
+.k-plus{position:absolute;top:30%;left:50%;transform:translateX(-50%);font:400 44px Jua,sans-serif;color:#f07a1a;pointer-events:none;animation:kplus 1s forwards}
+@keyframes kplus{to{transform:translate(-50%,-70px);opacity:0}}
+.k-party{position:fixed;inset:0;background:rgba(15,40,25,.72);display:grid;place-items:center;z-index:9;padding:24px}
+.k-party div{background:#fffaf0;border-radius:40px;padding:28px 36px;text-align:center;max-width:520px}
+.k-party .mascot{width:200px;height:200px}
+.k-party b{display:block;font:400 44px/1.15 Jua,sans-serif;margin:6px 0}
+.k-party span{font:500 17px "Noto Sans KR",sans-serif;color:#6c726b}
+.k-party i{position:fixed;width:14px;height:14px;border-radius:3px;top:-20px;animation:kfall 2.4s linear forwards}
+@keyframes kfall{to{transform:translateY(110vh) rotate(540deg)}}
+.k-mode{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.k-mode button{height:64px;border:0;border-radius:22px;background:rgba(255,255,255,.18);color:#fff;font:400 26px Jua,sans-serif;cursor:pointer}
+.k-mode button[aria-selected=true]{background:#ffcf3a;color:#3a2a00;box-shadow:inset 0 -5px 0 #f0b400}
+.k-pts{display:flex;align-items:center;gap:16px;background:#fffaf0;border-radius:32px;padding:18px 24px}
+.k-pts b{font:400 clamp(44px,7vw,64px)/1 Jua,sans-serif;color:#f07a1a}
+.k-pts span{font:400 clamp(22px,3vw,28px)/1.2 Jua,sans-serif}
+.k-rw{display:grid;justify-items:center;gap:10px;background:#fffaf0;border-radius:32px;padding:22px 18px 20px;text-align:center;font:400 clamp(22px,3vw,28px)/1.2 Jua,sans-serif;box-shadow:inset 0 -8px 0 #e9dfc8}
+.k-rw .pic{font-size:clamp(60px,8vw,84px);line-height:1}
+.k-rw .meter{width:100%;height:18px;border-radius:9px;background:#f0e8d6;overflow:hidden}
+.k-rw .meter i{display:block;height:100%;background:linear-gradient(90deg,#ffcf3a,#ff9b3d);border-radius:9px}
+.k-rw small{font:600 16px "Noto Sans KR",sans-serif;color:#6c726b}
+.k-rw.ready{background:#fff4cc;box-shadow:inset 0 -8px 0 #f0d98a}
+.k-rw.ready small{color:#b35c00}
+.k-got{background:rgba(255,255,255,.14);color:#fff;border-radius:24px;padding:14px 18px;font:500 15px "Noto Sans KR",sans-serif}
+.k-got b{font:400 20px Jua,sans-serif;display:block;margin-bottom:4px}
+.kidbtn{width:100%;margin-top:4px;height:52px;border:0;border-radius:16px;background:#2f8f57;color:#fff;font:400 20px Jua,sans-serif;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.k-card.pop,.k-plus,.k-party i{animation:none}}
 </style>
 </head>
 <body>
+<div id="kid" aria-live="polite"></div>
 
 <div class="wrap">
   <div>
@@ -208,6 +267,15 @@ const BANDS = [
     T("설거지 돕기","오늘은 컵 설거지를 맡아 줄래?","덕분에 엄마가 쉬었어, 고마워."),
     T("용돈 기록하기","이번 주에 쓴 돈 같이 적어 볼까?","꼼꼼하게 적었구나.")]}
 ];
+/* 아이 화면용 그림: 글을 못 읽어도 알아보도록 */
+const PIC = {"컵으로 물 마시기":"🥛","장난감 상자에 넣기":"🧸","양말 벗기":"🧦","숟가락으로 떠먹기":"🥄","손 씻을 때 손 내밀기":"🙌","기저귀 쓰레기통에 넣기":"🗑️",
+  "양치 따라 하기":"🪥","찍찍이 신발 신기":"👟","다 먹은 그릇 갖다 두기":"🥣","장난감 정리하기":"🧸","벗은 옷 빨래통에 넣기":"🧺","손 씻기":"🧼",
+  "혼자 손 씻기":"🧼","옷 혼자 입기":"👕","식탁에 수저 놓기":"🥢","그림책 한 권 보기":"📖","화분에 물 주기":"🪴","이불 정리 돕기":"🛏️",
+  "혼자 양치하기":"🪥","어린이집 가방 챙기기":"🎒","방 정리하기":"🧹","책 읽기":"📚","양말 짝 맞추기":"🧦","식탁 닦기":"🧽",
+  "내일 입을 옷 골라 두기":"👗","학습지 한 장":"✏️","신발 정리하기":"👟","빨래 개기 돕기":"👕",
+  "알림장 확인하기":"📒","책가방 챙기기":"🎒","책 20분 읽기":"📚","설거지 돕기":"🍽️","용돈 기록하기":"💰"};
+const GUESS = [["강아지|개 ","🐶"],["고양이","🐱"],["물고기","🐟"],["양치|이 닦","🪥"],["손","🧼"],["세수|씻","🧼"],["목욕","🛁"],["책|독서","📚"],["그림|색칠","🎨"],["정리|청소","🧹"],["옷","👕"],["신발","👟"],["밥|먹","🍚"],["물","💧"],["우유","🥛"],["잠|자기","😴"],["운동|체조|줄넘기","🤸"],["피아노","🎹"],["노래","🎵"],["숙제|학습|공부|쓰기","✏️"],["가방","🎒"],["화분|식물","🪴"],["설거지|그릇","🍽️"],["인사","👋"],["장난감","🧸"],["블록","🧱"]];
+const picOf = t => PIC[t] || (GUESS.find(([k]) => new RegExp(k).test(t + " ")) || [, "⭐"])[1];
 const customSay = t => T(t, `${t}, 지금 해 볼래 아니면 조금 있다 할래? 도움이 필요하면 말해 줘.`, "스스로 해냈구나!");
 const TIPS = [["고르게 해요","“할래, 안 할래?” 대신 “이거 먼저, 저거 먼저?”처럼 둘 중에 고르게 해요."],["같이 시작해요","처음 몇 번은 부모가 먼저 하고, 아이가 따라 하게 해요."],["재촉하지 않아요","“빨리 해!” 대신 기다려요. 안 하는 날이 있어도 괜찮아요."],["과정을 칭찬해요","“착하다”보다 “끝까지 해냈네”처럼 한 일을 말해 줘요."]];
 const REWARDS = [{t:"좋아하는 간식 하나",cost:30},{t:"놀이터 30분 더",cost:50},{t:"잠자리 책 한 권 더",cost:20},{t:"주말 가족 영화",cost:100},{t:"작은 장난감 고르기",cost:300}];
@@ -341,6 +409,76 @@ function bindPicker(save) {
 }
 const gift = `<svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2" fill="#f07a1a"/><rect x="2" y="7" width="20" height="4" rx="1.5" fill="#ff9b3d"/><rect x="11" y="7" width="2" height="14" fill="#ffcf3a"/><path d="M12 7 C9 2 5 4 7 7Z M12 7 C15 2 19 4 17 7Z" fill="#ffcf3a"/></svg>`;
 
+/* ---------- 아이 화면: 이 기기에서 켜 두면 다시 열어도 아이 화면으로 시작해요 ---------- */
+const MODE_KEY = "haenaem-mode";
+let kidMode = (() => { try { return localStorage.getItem(MODE_KEY) === "kid"; } catch (e) { return false; } })();
+let kidPop = null, partyShown = "", kidTab = "todo";
+const RPIC = [["간식|과자|쿠키","🍪"],["아이스크림","🍦"],["사탕|젤리","🍬"],["놀이터|미끄럼","🛝"],["책","📚"],["영화|만화|티비|TV","🎬"],["장난감|레고","🧸"],["공원|소풍|나들이","🌳"],["게임","🎮"],["수영","🏊"],["자전거","🚲"],["캠핑","⛺"],["케이크|빵","🍰"]];
+const rpicOf = t => (RPIC.find(([k]) => new RegExp(k).test(t)) || [, "🎁"])[1];
+function setKidMode(on) { kidMode = on; try { on ? localStorage.setItem(MODE_KEY, "kid") : localStorage.removeItem(MODE_KEY); } catch (e) {} draw(); scrollTo(0, 0); }
+function enterKid() {
+  // 이 기기에 이름표가 없으면 아이 이름으로: 아이가 누른 체크가 "[도하] 체크"로 남아요
+  if (!P.roles?.[me]) S.profile({roles: {[me]: kid().name}}).catch(() => {});
+  setKidMode(true);
+}
+function drawKid() {
+  const K = kid(), kids = kidsOf(), b = band(months(K.birth)), td = today();
+  const tasks = [...b.tasks.map(x => x.t), ...(K.custom || [])];
+  const doneMap = Object.fromEntries(myCH().filter(c => c.date === td).map(c => [c.task, c]));
+  const done = tasks.filter(t => doneMap[t]).length, total = tasks.length, M = MASCOTS[mk()];
+  const say = done === 0 ? M.hi : done >= total ? M.end : M.go(total - done);
+  const el = document.getElementById("kid");
+  el.innerHTML = `<div class="k-in">
+    <div class="k-top">
+      <div class="k-tabs" role="tablist" aria-label="아이 고르기">${kids.length > 1 ? kids.map(k => `<button type="button" role="tab" aria-selected="${k.id === K.id}" data-kkid="${esc(k.id)}">${mascot(1, false, MASCOTS[k.mascot] ? k.mascot : "sprout")}${esc(k.name)}</button>`).join("") : ""}</div>
+      <button class="k-exit" type="button" id="kExit" aria-label="부모 화면으로, 길게 누르세요"><i></i><span>부모 화면 · 길게 누르기</span></button>
+    </div>
+    <div class="k-mode" role="tablist"><button type="button" role="tab" aria-selected="${kidTab === "todo"}" data-ktab="todo">오늘 할 일</button><button type="button" role="tab" aria-selected="${kidTab === "reward"}" data-ktab="reward">보상</button></div>
+    ${kidTab === "reward" ? kidRewards(K) : `<div class="k-hero">${mascot(total ? done / total : 0, !!kidPop)}<div><p class="k-say">${esc(say)}</p>
+      <div class="k-stars" aria-label="${total}개 중 ${done}개 했어요">${tasks.map((t, i) => `<i class="${i < done ? "on" : ""}">${i < done ? "★" : ""}</i>`).join("")}</div></div></div>
+    <div class="k-grid">${tasks.map((t, i) => { const d = doneMap[t]; return `
+      <button type="button" class="k-card ${d ? "done" : ""} ${kidPop === t ? "pop" : ""}" data-kdo="${i}" ${d ? 'aria-disabled="true"' : ""} aria-label="${esc(t)}${d ? ", 했어요" : ""}">
+        <span class="pic" aria-hidden="true">${picOf(t)}</span><span class="nm">${esc(t)}</span>
+        ${d ? `<span class="stamp" aria-hidden="true">✓</span><span class="who">${esc(label(d.by))} · ${hm(d.at)}</span>` : ""}
+        ${kidPop === t ? `<span class="k-plus" aria-hidden="true">+10</span>` : ""}</button>`; }).join("")}</div>`}
+  </div>`;
+  el.querySelectorAll("[data-ktab]").forEach(x => x.onclick = () => { kidTab = x.dataset.ktab; drawKid(); scrollTo(0, 0); el.scrollTop = 0; });
+  const popped = kidPop; kidPop = null;
+  el.querySelectorAll("[data-kkid]").forEach(x => x.onclick = () => { setKid(x.dataset.kkid); drawKid(); });
+  el.querySelectorAll("[data-kdo]").forEach(x => x.onclick = () => {
+    const t = tasks[+x.dataset.kdo];
+    if (doneMap[t]) return;
+    kidPop = t; S.check(t).catch(e => { kidPop = null; fail(e); });
+  });
+  // 길게 눌러야 나가요 (1.5초)
+  const ex = document.getElementById("kExit"); let hold;
+  const stop = () => { clearTimeout(hold); ex.classList.remove("hold"); };
+  ex.addEventListener("pointerdown", e => { e.preventDefault(); ex.classList.add("hold"); hold = setTimeout(() => { stop(); setKidMode(false); }, 1500); });
+  ["pointerup", "pointerleave", "pointercancel"].forEach(n => ex.addEventListener(n, stop));
+  ex.addEventListener("contextmenu", e => e.preventDefault());
+  // 다 하면 크게 축하 (그날 그 아이 한 번)
+  const key = K.id + td;
+  if (popped && total && done >= total && partyShown !== key) { partyShown = key; party(K, M); }
+}
+function kidRewards(K) {
+  const pts = points(), rewards = [...(P.rewards || [])].sort((a, z) => a.cost - z.cost);
+  const got = myRD().sort((a, z) => z.at - a.at).slice(0, 5);
+  return `<div class="k-pts">${mascot(1, false)}<div><span>${esc(K.name)} 점수</span><br><b>${pts}점</b></div></div>
+    <div class="k-grid">${rewards.map(r => { const need = r.cost - pts, ok = need <= 0; return `
+      <div class="k-rw ${ok ? "ready" : ""}"><span class="pic" aria-hidden="true">${rpicOf(r.t)}</span><span>${esc(r.t)}</span>
+        <div class="meter" aria-hidden="true"><i style="width:${Math.min(100, Math.max(0, pts) / r.cost * 100)}%"></i></div>
+        <small>${ok ? "받을 수 있어요! 엄마·아빠에게 말해요" : `${need}점 더 모으면 돼요 (${r.cost}점)`}</small></div>`; }).join("") || `<div class="k-rw"><span class="pic">🎁</span><span>아직 보상이 없어요</span><small>엄마·아빠가 보상을 만들어 줄 거예요</small></div>`}</div>
+    ${got.length ? `<div class="k-got"><b>받은 보상</b>${got.map(r => `${rpicOf(r.t)} ${esc(r.t)} · ${dayLabel(r.at)}`).join("<br>")}</div>` : ""}`;
+}
+function party(K, M) {
+  const d = document.createElement("div"); d.className = "k-party";
+  const colors = ["#ffcf3a", "#ff6b6b", "#3a86e8", "#3fb36d", "#ff9b3d", "#c06bff"];
+  d.innerHTML = Array.from({length: 40}, (_, i) => `<i style="left:${(i * 37) % 100}vw;background:${colors[i % 6]};animation-delay:${(i % 10) * .12}s"></i>`).join("") +
+    `<div>${mascot(1, true, MASCOTS[K.mascot] ? K.mascot : "sprout")}<b>${esc(K.name)}, ${esc(M.end)}</b><span>화면을 누르면 닫혀요</span></div>`;
+  d.onclick = () => d.remove();
+  document.body.appendChild(d);
+}
+
 /* ---------- views ---------- */
 let open = false, editRw = false, sure = null, unSure = null, hopNext = false, addKid = false, delSure = false;
 function onboarding() {
@@ -357,7 +495,9 @@ function onboarding() {
 function draw() {
   const app = document.getElementById("app");
   if (!loaded) { app.innerHTML = `<p class="status">${failed ? "기록을 불러오지 못했어요. 잠시 뒤 새로고침해 주세요." : "불러오는 중…"}</p>`; return; }
-  if (!P) { app.innerHTML = onboarding(); bindSetup(); guide(band(36)); return; }
+  if (!P) { kidMode = false; document.body.classList.remove("kidmode"); app.innerHTML = onboarding(); bindSetup(); guide(band(36)); return; }
+  document.body.classList.toggle("kidmode", kidMode);
+  if (kidMode) { drawKid(); return; }
   const K = kid(), kids = kidsOf(), m = months(K.birth), b = band(m), custom = K.custom || [], tasks = [...b.tasks, ...custom.map(customSay)], picks = tasks.map(x => x.t), td = today();
   const doneMap = Object.fromEntries(myCH().filter(c => c.date === td).map(c => [c.task, c]));
   const dayDone = k => { const kb = band(months(k.birth)), ts = [...kb.tasks.map(x => x.t), ...(k.custom || [])], dn = new Set(myCH(k).filter(c => c.date === td).map(c => c.task)); return [ts.filter(t => dn.has(t)).length, ts.length]; };
@@ -379,7 +519,7 @@ function draw() {
     <div class="top">${mascot(total ? done / total : 0, hopNext)}
       <div class="who"><b>${esc(K.name)}</b><small>${age} · ${b.name} 할 일</small></div>
       <button class="icon" id="gear" aria-label="설정" aria-expanded="${open}">⚙</button></div>
-    ${joinBanner()}${!P.roles?.[me] ? `<div class="who-banner"><b>누가 체크하는지 알려 주세요</b><div class="sugg">${["엄마","아빠","할머니","할아버지"].map(r => `<button class="chip" data-role="${r}">${r}</button>`).join("")}</div></div>` : ""}
+    ${joinBanner()}${!P.roles?.[me] ? `<div class="who-banner"><b>누가 체크하는지 알려 주세요</b><div class="sugg">${["엄마","아빠","할머니","할아버지", ...kids.map(k => k.name)].map(r => `<button class="chip" data-role="${esc(r)}">${esc(r)}</button>`).join("")}</div></div>` : ""}
     ${open ? `<form class="sheet" id="form">
       <b>${esc(K.name)} 정보</b>
       <label>아이 이름<input id="fName" value="${esc(K.name)}" maxlength="12" required></label>
@@ -392,6 +532,7 @@ function draw() {
     <div class="msg">${msg}</div>
     <div class="bar"><div class="track"><div class="fill" style="width:${total ? done / total * 100 : 0}%"></div></div><span class="cnt">${done} / ${total} 완료</span></div>
     <div class="stats"><div class="stat"><b>${pts}</b><span>쓸 수 있는 점수</span></div><div class="stat"><b>${streak()}일</b><span>연속 해냄</span></div><div class="stat"><b>${myCH().length}개</b><span>지금까지</span></div></div>
+    <button class="kidbtn" type="button" id="toKid">${esc(K.name)}에게 아이 화면 보여 주기</button>
     <h2>오늘 꼭 해요 ${total - done > 0 ? `<span class="pill">${total - done}개 남음</span>` : ""}</h2>
     <p class="lead">${b.name}에 맞는 할 일이에요. 아이에게 말로 제안하고, 해내면 함께 “했어요”를 눌러요.</p>
     <div class="list">${tasks.map((x, i) => { const d = doneMap[x.t], ci = custom.indexOf(x.t); return `
@@ -462,6 +603,7 @@ function bind(b, rewards, picks, custom, K) {
     S.unredeem(id).then(() => toast(`${r ? r.t + " " : ""}보상을 취소했어요. +${r ? r.cost : 0}점`), fail);
   });
   q("[data-cdel]").forEach(el => el.onclick = () => updateKid(K.id, {custom: custom.filter((_, i) => i !== +el.dataset.cdel)}).catch(fail));
+  document.getElementById("toKid").onclick = () => enterKid();
   q("[data-role]").forEach(el => el.onclick = () => S.profile({roles: {[me]: el.dataset.role}}).catch(fail));
   document.getElementById("addForm").onsubmit = e => { e.preventDefault(); const v = document.getElementById("newT").value.trim(); if (!v) return;
     if (picks.includes(v)) return toast("이미 있는 할 일이에요");
