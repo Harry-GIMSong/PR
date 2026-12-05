@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<title>꼬마 선장 핸들</title>
+<meta name="theme-color" content="#1b7fc4">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Jua&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;overflow:hidden;background:linear-gradient(#2a9be0,#1b6fb0);font-family:Jua,system-ui,sans-serif;color:#fff;user-select:none;-webkit-user-select:none;touch-action:none;-webkit-touch-callout:none}
+.screen{position:fixed;inset:0;display:none;padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left))}
+.screen.show{display:flex}
+/* 시작 화면 */
+#join{flex-direction:column;align-items:center;justify-content:center;gap:16px;text-align:center}
+#join h1{margin:0;font-weight:400;font-size:clamp(30px,8vw,48px);text-shadow:0 4px 0 rgba(0,0,0,.2)}
+#join p{margin:0;font-size:18px;opacity:.95;line-height:1.4}
+#room{font:inherit;font-size:44px;width:200px;text-align:center;letter-spacing:8px;border-radius:20px;border:4px solid #fff;padding:6px;color:#1b6fb0}
+.b{font:inherit;font-size:30px;border:0;border-radius:24px;padding:14px 40px;background:#ff9f1c;color:#fff;box-shadow:0 6px 0 #c66a00}
+.b:active{transform:translateY(4px);box-shadow:0 2px 0 #c66a00}
+.msg{min-height:26px;font-size:17px}
+/* 핸들 화면 */
+#pad{flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:clamp(15px,3.6vmin,22px)}
+.top .chip{background:rgba(0,0,0,.22);border-radius:999px;padding:4px 12px;white-space:nowrap}
+.top .tools{display:flex;gap:6px}
+.top button{font:inherit;font-size:clamp(14px,3.4vmin,19px);border:2px solid rgba(255,255,255,.8);background:rgba(255,255,255,.15);color:#fff;border-radius:14px;padding:4px 10px}
+.main{flex:1;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:0}
+.act{width:clamp(96px,26vmin,170px);aspect-ratio:1;border-radius:50%;border:6px solid #fff;font:inherit;font-size:clamp(20px,6vmin,34px);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;box-shadow:0 8px 0 rgba(0,0,0,.25);flex:none}
+.act span{font-size:1.6em}
+.act:active,.act.on{transform:translateY(5px);box-shadow:0 3px 0 rgba(0,0,0,.25)}
+#fire{background:#ff4d4d}
+#boost{background:#7a5cff}
+#boost.cool{opacity:.5}
+#wheelBox{flex:1;height:100%;display:grid;place-items:center;min-width:0;position:relative}
+#wheel{width:min(100%,78vmin);aspect-ratio:1;transition:none;filter:drop-shadow(0 10px 0 rgba(0,0,0,.25))}
+#bar{position:absolute;bottom:2px;left:50%;transform:translateX(-50%);width:min(70%,320px);height:12px;border-radius:6px;background:rgba(0,0,0,.25);overflow:hidden}
+#bar i{position:absolute;top:0;bottom:0;left:50%;width:0;background:#ffd23f}
+#startPlay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);display:none;z-index:2}
+#rot{display:none;position:fixed;inset:auto 0 max(8px,env(safe-area-inset-bottom));text-align:center;font-size:16px;opacity:.9}
+@media (orientation:portrait){#pad .main{flex-wrap:wrap;justify-content:center;align-content:center}#wheelBox{flex-basis:100%;height:auto}#rot{display:block}}
+#flash{position:fixed;inset:0;background:#fff;opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="screen show" id="join">
+  <h1>🎡 꼬마 선장 핸들</h1>
+  <p>태블릿 화면에 나온 숫자 4개를 확인해요</p>
+  <input id="room" inputmode="numeric" maxlength="4" pattern="[0-9]*" autocomplete="off" aria-label="방 번호">
+  <button class="b" id="go">핸들 잡기!</button>
+  <div class="msg" id="jmsg"></div>
+  <p style="font-size:15px;opacity:.85">휴대폰을 가로로 눕혀 양손으로 잡고<br>자동차 핸들처럼 돌리면 배가 움직여요</p>
+</div>
+
+<div class="screen" id="pad">
+  <div class="top">
+    <div class="chip" id="status">연결 중…</div>
+    <div class="chip" id="info">🪙 0 · ⏱ -</div>
+    <div class="tools"><button id="center" title="가운데 맞추기">⟲ 가운데</button><button id="flip" title="방향 바꾸기">⇄ 반대로</button></div>
+  </div>
+  <div class="main">
+    <button class="act" id="boost"><span>🚀</span>부스터</button>
+    <div id="wheelBox">
+      <svg id="wheel" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g id="wg">
+          <g stroke="#ff8a1c" stroke-width="12" stroke-linecap="round">
+            <line x1="0" y1="-92" x2="0" y2="92"/><line x1="-92" y1="0" x2="92" y2="0"/>
+            <line x1="-65" y1="-65" x2="65" y2="65"/><line x1="65" y1="-65" x2="-65" y2="65"/>
+          </g>
+          <circle r="72" fill="none" stroke="#ff9f1c" stroke-width="20"/>
+          <circle r="72" fill="none" stroke="#ffc266" stroke-width="6"/>
+          <g fill="#ff9f1c" stroke="#e07000" stroke-width="3">
+            <circle cx="0" cy="-92" r="10"/><circle cx="0" cy="92" r="10"/><circle cx="-92" cy="0" r="10"/><circle cx="92" cy="0" r="10"/>
+            <circle cx="-65" cy="-65" r="9"/><circle cx="65" cy="65" r="9"/><circle cx="65" cy="-65" r="9"/><circle cx="-65" cy="65" r="9"/>
+          </g>
+          <circle r="26" fill="#ffb347" stroke="#e07000" stroke-width="4"/>
+          <text y="9" text-anchor="middle" font-size="26" font-family="Jua">⛵</text>
+          <circle cx="0" cy="-72" r="7" fill="#fff"/>
+        </g>
+      </svg>
+      <div id="bar"><i></i></div>
+      <button class="b" id="startPlay">▶ 출발!</button>
+    </div>
+    <button class="act" id="fire"><span>💥</span>대포</button>
+  </div>
+  <div id="rot">📱↻ 가로로 돌리면 더 잘 돼요</div>
+</div>
+<div id="flash"></div>
+
+<script src="lib/peerjs.min.js"></script>
+<script>
+const $ = id => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+$('room').value = params.get('room') || localStorage.getItem('kkoma-ctrl-room') || '';
+
+const isIOS = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+let flip = localStorage.getItem('kkoma-flip') === '1';
+let peer = null, conn = null, room = '';
+let steer = 0, angle = 0, zero = null, filt = null, gotMotion = false, dragMode = false;
+let phase = 'menu';
+
+// ── 시작: 센서 권한 요청 + 연결 ──
+$('go').onclick = async () => {
+  room = $('room').value.replace(/\D/g, '').slice(0, 4);
+  if (room.length !== 4) { $('jmsg').textContent = '숫자 4개를 넣어 주세요'; return; }
+  localStorage.setItem('kkoma-ctrl-room', room);
+  try {
+    if (typeof DeviceMotionEvent !== 'undefined' && DeviceMotionEvent.requestPermission) {
+      const r = await DeviceMotionEvent.requestPermission();
+      if (r !== 'granted') $('jmsg').textContent = '센서 허용이 필요해요 (손가락으로 핸들을 돌려도 돼요)';
+    }
+  } catch (e) {}
+  try { document.documentElement.requestFullscreen?.().catch(() => {}); } catch {}
+  try { screen.orientation?.lock?.('landscape').catch(() => {}); } catch {}
+  wakeLock();
+  addEventListener('devicemotion', onMotion);
+  $('join').classList.remove('show'); $('pad').classList.add('show');
+  connect();
+  setTimeout(() => { if (!gotMotion) { dragMode = true; setStatus('👆 센서가 없어요: 핸들을 손가락으로 돌려요'); } }, 1800);
+};
+
+async function wakeLock() { try { await navigator.wakeLock?.request('screen'); } catch {} }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) wakeLock(); });
+
+function connect() {
+  setStatus('📡 연결 중…');
+  if (!peer || peer.destroyed) {
+    peer = new Peer({ debug: 0 });
+    peer.on('open', open);
+    peer.on('error', e => {
+      if (e.type === 'peer-unavailable') setStatus('🔍 태블릿을 못 찾았어요 (번호 확인)');
+      else setStatus('⚠️ 연결 문제 (인터넷 확인)');
+      retry();
+    });
+    peer.on('disconnected', () => { try { peer.reconnect(); } catch {} });
+  } else if (peer.open) open();
+  function open() {
+    const c = peer.connect('kkomaboat-' + room, { reliable: true });
+    c.on('open', () => { conn = c; setStatus('✅ 연결됨'); send({ t: 'hello' }); buzz(60); });
+    c.on('data', onData);
+    c.on('close', () => { if (conn === c) { conn = null; setStatus('🔌 끊겼어요, 다시 연결 중…'); retry(); } });
+  }
+}
+let retryT = 0;
+function retry() { clearTimeout(retryT); retryT = setTimeout(() => { if (!conn) connect(); }, 2500); }
+function send(m) { if (conn && conn.open) try { conn.send(m); } catch {} }
+function setStatus(t) { $('status').textContent = t; }
+
+function onData(m) {
+  if (!m || typeof m !== 'object') return;
+  if (m.t === 'st') {
+    phase = m.phase;
+    $('info').textContent = `🪙 ${m.score} · ⏱ ${m.phase === 'play' ? m.time + '초' : '-'} · 🐾 ${m.friends}`;
+    $('startPlay').style.display = (m.phase === 'menu' || m.phase === 'end') ? 'block' : 'none';
+  } else if (m.t === 'buzz') buzz(m.ms);
+  else if (m.t === 'friend') { flash(); buzz([60, 60, 60]); setStatus(`${m.emoji} ${m.name} 만남!`); setTimeout(() => conn && setStatus('✅ 연결됨'), 2500); }
+}
+function buzz(p) { try { navigator.vibrate?.(p); } catch {} }
+function flash() { $('flash').animate([{ opacity: .5 }, { opacity: 0 }], { duration: 400 }); }
+
+// ── 기울기 → 핸들 각도 ──
+// 화면의 가로 방향으로 걸리는 중력 성분을 각도로 바꿔요 (세워 잡든 눕혀 잡든 동작)
+function screenAngle() {
+  const a = screen.orientation && typeof screen.orientation.angle === 'number' ? screen.orientation.angle : (window.orientation || 0);
+  return ((a % 360) + 360) % 360;
+}
+function onMotion(e) {
+  const g = e.accelerationIncludingGravity;
+  if (!g || g.x == null) return;
+  gotMotion = true; dragMode = false;
+  const a = screenAngle();
+  let h = a === 0 ? -g.x : a === 180 ? g.x : a === 90 ? g.y : -g.y;
+  if (isIOS) h = -h;
+  if (flip) h = -h;
+  const deg = Math.asin(Math.max(-1, Math.min(1, h / 9.81))) * 180 / Math.PI;
+  filt = filt == null ? deg : filt + (deg - filt) * 0.35;
+  if (zero == null) zero = filt;
+  angle = filt - zero;
+}
+$('center').onclick = () => { zero = filt; buzz(30); };
+$('flip').onclick = () => { flip = !flip; localStorage.setItem('kkoma-flip', flip ? '1' : '0'); zero = null; filt = null; buzz(30); };
+
+// ── 손가락으로 돌리기 (센서가 없을 때) ──
+let dragStart = null;
+$('wheel').addEventListener('pointerdown', e => {
+  if (!dragMode) return;
+  const r = $('wheel').getBoundingClientRect();
+  dragStart = { cx: r.left + r.width / 2, cy: r.top + r.height / 2, id: e.pointerId };
+  $('wheel').setPointerCapture(e.pointerId);
+  dragMove(e);
+});
+$('wheel').addEventListener('pointermove', e => { if (dragStart && e.pointerId === dragStart.id) dragMove(e); });
+const endDrag = () => { dragStart = null; if (dragMode) angle = 0; };
+$('wheel').addEventListener('pointerup', endDrag); $('wheel').addEventListener('pointercancel', endDrag);
+function dragMove(e) { const a = Math.atan2(e.clientX - dragStart.cx, dragStart.cy - e.clientY) * 180 / Math.PI; angle = Math.max(-60, Math.min(60, a)); }
+
+// ── 버튼 ──
+function press(id, fn) {
+  const el = $(id);
+  el.addEventListener('pointerdown', e => { e.preventDefault(); el.classList.add('on'); fn(); });
+  const up = () => el.classList.remove('on');
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', up);
+}
+let boostCd = 0;
+press('fire', () => { send({ t: 'fire' }); buzz(25); });
+press('boost', () => { if (boostCd > performance.now()) return; send({ t: 'boost' }); buzz(50); boostCd = performance.now() + 6000; $('boost').classList.add('cool'); setTimeout(() => $('boost').classList.remove('cool'), 6000); });
+$('startPlay').onclick = () => { zero = filt; send({ t: 'start' }); buzz(80); $('startPlay').style.display = 'none'; };
+document.addEventListener('contextmenu', e => e.preventDefault());
+
+// ── 30Hz로 핸들 값 보내기 ──
+let lastV = 99, lastT = 0;
+function loop(t) {
+  const dz = 3;
+  const a = Math.abs(angle) < dz ? 0 : angle - Math.sign(angle) * dz;
+  steer = Math.max(-1, Math.min(1, a / 32));
+  $('wg').setAttribute('transform', `rotate(${(steer * 90).toFixed(1)})`);
+  const i = document.querySelector('#bar i');
+  i.style.left = (50 + Math.min(0, steer) * 50) + '%'; i.style.width = Math.abs(steer) * 50 + '%';
+  if (t - lastT > 33 && (Math.abs(steer - lastV) > 0.01 || t - lastT > 250)) { send({ t: 's', v: +steer.toFixed(3) }); lastV = steer; lastT = t; }
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+</script>
+</body>
+</html>
