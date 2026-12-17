@@ -113,6 +113,49 @@
     .labels .prov-label { font-size: 14px; font-weight: 800; fill: #8a5a33; }
     .labels .muni-label { font-size: 11.5px; }
     .sticker.dragging { cursor: grabbing; }
+    .kid-pin { cursor: pointer; }
+    .kid-pin text { pointer-events: none; }
+
+    /* 패널 탭 */
+    .panel-tabs { position: sticky; top: 0; z-index: 1; margin-bottom: 0; background: var(--card); box-shadow: var(--shadow); padding: 4px; }
+    .panel-tabs button { padding: 9px; font-size: 0.92rem; }
+    .panel-page { display: flex; flex-direction: column; gap: 14px; }
+    .panel-page[hidden] { display: none; }
+
+    /* 서울 체험지도 */
+    .kids-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+    .kids-note { font-size: 0.8rem; color: var(--sub); margin: 0 0 10px; line-height: 1.5; }
+    .kids-note a { color: var(--primary-dark); }
+    .kids-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 4px; }
+    .kids-filter button {
+      border: 2px solid transparent;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      background: #faf5ef;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .kids-filter button i { width: 10px; height: 10px; border-radius: 50%; }
+    .kids-filter button.on { border-color: var(--text); background: #fff; }
+    .kids-opts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 0.85rem; color: var(--sub); margin: 8px 0 4px; }
+    .kids-opts label { display: inline-flex; align-items: center; gap: 5px; cursor: pointer; }
+    .kids-opts select { font: inherit; font-size: 0.85rem; border: 1px solid var(--line); border-radius: 8px; padding: 3px 6px; background: #fff; color: var(--text); }
+    .kids-list { list-style: none; margin: 0; padding: 0; }
+    .kids-list li { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-top: 1px solid var(--line); }
+    .kids-list li:first-child { border-top: 0; }
+    .kids-list input[type="checkbox"] { width: 22px; height: 22px; flex: 0 0 auto; accent-color: var(--primary); margin: 0; }
+    .kids-list .kid-body { flex: 1; min-width: 0; cursor: pointer; }
+    .kids-list .kid-name { font-weight: 600; font-size: 0.92rem; }
+    .kids-list li.done .kid-name { color: var(--sub); }
+    .kids-list .kid-sub { font-size: 0.78rem; color: var(--sub); }
+    .kid-no { display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 4px; border-radius: 999px; color: #fff; font-size: 0.72rem; font-weight: 700; margin-right: 6px; vertical-align: 1px; }
+    .kids-check { display: flex; align-items: center; gap: 8px; font-size: 1rem; color: var(--text); margin: 6px 0 14px; cursor: pointer; }
+    .kids-check input { width: 22px; height: 22px; accent-color: var(--primary); margin: 0; }
+    .kids-links { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    .kids-links a { text-decoration: none; color: var(--text); }
 
     /* 도구 */
     .toolbar {
@@ -504,6 +547,32 @@
     </section>
 
     <aside class="panel">
+      <div class="view-tabs panel-tabs" id="panelTabs">
+        <button data-tab="travel" class="on">🗺️ 여행 기록</button>
+        <button data-tab="kids">🧸 서울 체험지도</button>
+      </div>
+
+      <div class="panel-page" id="tabKids" hidden>
+        <div class="card">
+          <div class="kids-head">
+            <h2>서울 영유아 체험지도</h2>
+            <span class="summary" id="kidsCount"></span>
+          </div>
+          <p class="kids-note">서울시교육청이 고른 영유아 체험기관이에요. 다녀온 곳에 체크하면 지도 핀에도 ✓가 붙어요. 운영 시간·예약은 <a id="kidsBookLink" target="_blank" rel="noopener">원본 책자</a>에서 꼭 확인해 주세요.</p>
+          <div class="bar"><div id="kidsBar"></div></div>
+          <div class="kids-filter" id="kidsFilter"></div>
+          <div class="kids-opts">
+            <label><input type="checkbox" id="kidsShowPins" /> 지도에 핀 보기</label>
+            <label>지역 <select id="kidsGu"></select></label>
+            <label>보기 <select id="kidsDoneFilter"><option value="all">전체</option><option value="todo">안 가 본 곳</option><option value="done">다녀온 곳</option></select></label>
+          </div>
+        </div>
+        <div class="card">
+          <ul class="kids-list" id="kidsList"></ul>
+        </div>
+      </div>
+
+      <div class="panel-page" id="tabTravel">
       <div class="card">
         <h2>우리가 다녀온 곳</h2>
         <div class="big-num" id="statRegions"></div>
@@ -530,6 +599,7 @@
           <button class="btn danger" id="btnReset">🗑 처음부터</button>
         </div>
         <input type="file" id="fileInput" accept="application/json,.json" hidden />
+      </div>
       </div>
     </aside>
   </main>
@@ -593,11 +663,29 @@
     </form>
   </dialog>
 
+  <dialog id="kidsDlg">
+    <form method="dialog">
+      <h3 id="kdTitle"></h3>
+      <div class="sub" id="kdSub"></div>
+      <label class="kids-check"><input type="checkbox" id="kdDone" /> <span id="kdDoneText">다녀왔어요</span></label>
+      <div class="kids-links">
+        <a class="btn" id="kdBook" target="_blank" rel="noopener">📖 책자에서 보기</a>
+        <a class="btn" id="kdNaver" target="_blank" rel="noopener">🧭 네이버 지도</a>
+      </div>
+      <div class="dlg-actions">
+        <span class="spacer"></span>
+        <button class="btn primary" value="close">닫기</button>
+      </div>
+    </form>
+  </dialog>
+
   <div class="toast" id="toast"></div>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/topojson/3.0.2/topojson.min.js"></script>
   <script type="module">
+    import { KIDS_BOOK_URL, KIDS_CATEGORIES, KIDS_PLACES } from "./kidsmap.js";
+
     /* ===== 기본 설정 ===== */
     const STORE_KEY = "dohaTravelMap.v1";
     const DEFAULT_TITLE = "우리가족 국내여행지도";
@@ -623,7 +711,7 @@
 
     /* ===== 저장 ===== */
     function emptyState() {
-      return { title: DEFAULT_TITLE, groups: DEFAULT_GROUPS.map(g => ({ ...g })), regions: {}, stickers: [] };
+      return { title: DEFAULT_TITLE, groups: DEFAULT_GROUPS.map(g => ({ ...g })), regions: {}, stickers: [], kids: {} };
     }
 
     function isValidState(s) {
@@ -720,6 +808,7 @@
     const gRegions = gRoot.append("g");
     const gBorders = gRoot.append("g");
     const gLabels = gRoot.append("g").attr("class", "labels");
+    const gKids = gRoot.append("g").attr("class", "kids-layer");
     const gStickers = gRoot.append("g");
 
     gRegions.selectAll("path")
@@ -796,6 +885,7 @@
         zoomK = e.transform.k;
         gRoot.attr("transform", e.transform);
         gStickers.selectAll("g.sticker").attr("transform", stickerTransform);
+        gKids.selectAll("g.kid-pin").attr("transform", kidTransform);
         updateLabels();
         hideTip();
       });
@@ -816,8 +906,8 @@
       zoomToBounds(path.bounds(r));
     }
 
-    function zoomToBounds([[x0, y0], [x1, y1]]) {
-      const k = Math.max(1, Math.min(8, 0.6 / Math.max((x1 - x0) / W, (y1 - y0) / H)));
+    function zoomToBounds([[x0, y0], [x1, y1]], maxK = 8) {
+      const k = Math.max(1, Math.min(maxK, 0.6 / Math.max((x1 - x0) / W, (y1 - y0) / H)));
       zoomToPoint([(x0 + x1) / 2, (y0 + y1) / 2], k);
     }
 
@@ -881,6 +971,229 @@
         .attr("transform", stickerTransform)
         .select("text")
         .text(d => d.emoji);
+    }
+
+    /* ===== 서울 영유아 체험지도 =====
+       책자에 실린 기관을 지도에 핀으로 보여 주고, 다녀온 곳은 체크해 둡니다.
+       체크는 state.kids = { 기관id: 체크한 날 } 로 저장하고 공유 지도에도 함께 올립니다. */
+    const KIDS_UI_KEY = "dohaTravelMap.kidsUi";
+    const kidsUi = Object.assign({ tab: "travel", cat: 0, gu: "", done: "all", pins: true },
+      (() => { try { return JSON.parse(storageGet(KIDS_UI_KEY)) || {}; } catch (e) { return {}; } })());
+    const kidCat = id => KIDS_CATEGORIES.find(c => c.id === id);
+    const kidsOf = () => state.kids || {};
+    const kidDone = p => Boolean(kidsOf()[p.id]);
+
+    function saveKidsUi() {
+      storageSet(KIDS_UI_KEY, JSON.stringify(kidsUi));
+    }
+
+    function kidVisible(p) {
+      return (!kidsUi.cat || p.cat === kidsUi.cat)
+        && (!kidsUi.gu || p.gu === kidsUi.gu)
+        && (kidsUi.done === "all" || (kidsUi.done === "done") === kidDone(p));
+    }
+
+    function kidXY(p) {
+      return projection([p.lng, p.lat]);
+    }
+
+    // 멀리서 볼 때는 작은 점, 서울을 확대하면 번호가 보이는 핀
+    function kidTransform(p) {
+      const [x, y] = kidXY(p);
+      const size = zoomK < 2.5 ? 0.3 : zoomK < 5 ? 0.5 : zoomK < 9 ? 0.75 : 1;
+      return `translate(${x},${y}) scale(${size / zoomK})`;
+    }
+
+    function renderKidPins() {
+      const data = kidsUi.pins ? KIDS_PLACES.filter(kidVisible) : [];
+      gKids.selectAll("g.kid-pin")
+        .data(data, p => p.id)
+        .join(enter => {
+          const g = enter.append("g").attr("class", "kid-pin");
+          g.append("circle").attr("r", 11).attr("stroke", "#fff").attr("stroke-width", 2.5);
+          g.append("text")
+            .attr("text-anchor", "middle")
+            .attr("dy", "0.36em")
+            .attr("fill", "#fff")
+            .attr("font-weight", 800)
+            .attr("font-family", "'Apple SD Gothic Neo','Malgun Gothic',sans-serif");
+          return g
+            .on("click", (e, p) => {
+              e.stopPropagation();
+              openKidDialog(p);
+            })
+            .on("mousemove", (e, p) => showTip(e, `${p.name} · ${p.gu}`))
+            .on("mouseleave", hideTip);
+        })
+        .attr("transform", kidTransform)
+        .call(g => g.select("circle")
+          .attr("fill", p => (kidDone(p) ? kidCat(p.cat).color : "#fff"))
+          .attr("stroke", p => (kidDone(p) ? "#fff" : kidCat(p.cat).color)))
+        .call(g => g.select("text")
+          .text(p => (kidDone(p) ? "✓" : p.no))
+          .attr("font-size", p => (kidDone(p) ? 13 : 10.5))
+          .attr("fill", p => (kidDone(p) ? "#fff" : kidCat(p.cat).color)))
+        .sort((a, b) => kidDone(a) - kidDone(b));
+    }
+
+    function setKid(id, done) {
+      state.kids = { ...kidsOf() };
+      if (done) state.kids[id] = today();
+      else delete state.kids[id];
+      commit();
+      remote.update(fs => ({ [`kids.${id}`]: done ? state.kids[id] : fs.deleteField() }));
+    }
+
+    const kidsDlg = document.getElementById("kidsDlg");
+    let editingKid = null;
+
+    function openKidDialog(p) {
+      editingKid = p;
+      document.getElementById("kdTitle").textContent = p.name;
+      document.getElementById("kdSub").textContent = `${kidCat(p.cat).name} ${p.no}번 · ${p.addr}`;
+      document.getElementById("kdBook").href = `${KIDS_BOOK_URL}#p=${p.page}`;
+      document.getElementById("kdNaver").href = `https://map.naver.com/p/search/${encodeURIComponent(p.name)}`;
+      syncKidDialog();
+      if (!kidsDlg.open) kidsDlg.showModal();
+    }
+
+    function syncKidDialog() {
+      if (!editingKid) return;
+      const v = kidsOf()[editingKid.id];
+      document.getElementById("kdDone").checked = Boolean(v);
+      document.getElementById("kdDoneText").textContent = v ? `다녀왔어요${typeof v === "string" ? ` (${v} 체크)` : ""}` : "다녀왔어요";
+    }
+
+    document.getElementById("kdDone").onchange = e => {
+      setKid(editingKid.id, e.target.checked);
+      toast(e.target.checked ? `${editingKid.name} 다녀옴 체크! ✓` : "체크를 풀었어요");
+    };
+    kidsDlg.addEventListener("close", () => { editingKid = null; });
+
+    function zoomToKid(p) {
+      zoomToPoint(kidXY(p), Math.max(zoomK, 12));
+    }
+
+    function renderKidsPanel() {
+      const done = KIDS_PLACES.filter(kidDone).length;
+      document.getElementById("kidsCount").innerHTML = `<b>${done}</b> / ${KIDS_PLACES.length}곳`;
+      document.getElementById("kidsBar").style.width = `${Math.round((done / KIDS_PLACES.length) * 100)}%`;
+
+      const filter = document.getElementById("kidsFilter");
+      filter.innerHTML = "";
+      [{ id: 0, short: "전체", color: null }, ...KIDS_CATEGORIES].forEach(c => {
+        const list = KIDS_PLACES.filter(p => !c.id || p.cat === c.id);
+        const b = document.createElement("button");
+        b.type = "button";
+        b.classList.toggle("on", kidsUi.cat === c.id);
+        if (c.color) {
+          const dot = document.createElement("i");
+          dot.style.background = c.color;
+          b.append(dot);
+        }
+        b.append(`${c.short} ${list.filter(kidDone).length}/${list.length}`);
+        b.onclick = () => {
+          kidsUi.cat = c.id;
+          onKidsFilterChange();
+        };
+        filter.appendChild(b);
+      });
+
+      const ul = document.getElementById("kidsList");
+      ul.innerHTML = "";
+      const shown = KIDS_PLACES.filter(kidVisible);
+      if (!shown.length) {
+        ul.innerHTML = '<li class="empty">조건에 맞는 곳이 없어요</li>';
+        return;
+      }
+      shown.forEach(p => {
+        const li = document.createElement("li");
+        li.classList.toggle("done", kidDone(p));
+        const cb = document.createElement("input");
+        cb.type = "checkbox";
+        cb.checked = kidDone(p);
+        cb.setAttribute("aria-label", `${p.name} 다녀옴`);
+        cb.onchange = () => setKid(p.id, cb.checked);
+        const body = document.createElement("div");
+        body.className = "kid-body";
+        const name = document.createElement("div");
+        name.className = "kid-name";
+        const no = document.createElement("span");
+        no.className = "kid-no";
+        no.style.background = kidCat(p.cat).color;
+        no.textContent = p.no;
+        name.append(no, p.name);
+        const sub = document.createElement("div");
+        sub.className = "kid-sub";
+        sub.textContent = `${kidCat(p.cat).short} · ${p.gu}${kidDone(p) && typeof kidsOf()[p.id] === "string" ? ` · ${kidsOf()[p.id]} 체크` : ""}`;
+        body.append(name, sub);
+        body.onclick = () => {
+          if (!kidsUi.pins) {
+            kidsUi.pins = true;
+            onKidsFilterChange();
+          }
+          zoomToKid(p);
+          openKidDialog(p);
+        };
+        li.append(cb, body);
+        ul.appendChild(li);
+      });
+    }
+
+    function onKidsFilterChange() {
+      saveKidsUi();
+      syncKidsControls();
+      renderKidPins();
+      renderKidsPanel();
+    }
+
+    function syncKidsControls() {
+      document.getElementById("kidsShowPins").checked = kidsUi.pins;
+      document.getElementById("kidsGu").value = kidsUi.gu;
+      document.getElementById("kidsDoneFilter").value = kidsUi.done;
+    }
+
+    function setPanelTab(tab) {
+      kidsUi.tab = tab;
+      saveKidsUi();
+      document.querySelectorAll("#panelTabs button").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+      document.getElementById("tabTravel").hidden = tab !== "travel";
+      document.getElementById("tabKids").hidden = tab !== "kids";
+    }
+
+    function buildKidsControls() {
+      document.getElementById("kidsBookLink").href = KIDS_BOOK_URL;
+      const guSel = document.getElementById("kidsGu");
+      const gus = [...new Set(KIDS_PLACES.map(p => p.gu))].sort((a, b) => a.localeCompare(b, "ko"));
+      guSel.innerHTML = '<option value="">서울 전체</option>' + gus.map(g => `<option>${g}</option>`).join("");
+      if (kidsUi.gu && !gus.includes(kidsUi.gu)) kidsUi.gu = "";
+      guSel.onchange = () => {
+        kidsUi.gu = guSel.value;
+        onKidsFilterChange();
+        // 구를 고르면 그 구로 확대
+        const r = kidsUi.gu && regions.find(x => x.properties.prov === "11" && x.properties.name === kidsUi.gu);
+        if (r) zoomToBounds(path.bounds(r), 14);
+      };
+      document.getElementById("kidsDoneFilter").onchange = e => {
+        kidsUi.done = e.target.value;
+        onKidsFilterChange();
+      };
+      document.getElementById("kidsShowPins").onchange = e => {
+        kidsUi.pins = e.target.checked;
+        onKidsFilterChange();
+      };
+      document.querySelectorAll("#panelTabs button").forEach(b => {
+        b.onclick = () => {
+          setPanelTab(b.dataset.tab);
+          // 체험지도 탭을 열면 서울로 확대해서 핀을 보여 줌
+          if (b.dataset.tab === "kids" && zoomK < 3) {
+            const seoul = regions.filter(r => r.properties.prov === "11").map(r => path.bounds(r));
+            zoomToBounds([[d3.min(seoul, x => x[0][0]), d3.min(seoul, x => x[0][1])], [d3.max(seoul, x => x[1][0]), d3.max(seoul, x => x[1][1])]]);
+          }
+        };
+      });
+      syncKidsControls();
+      setPanelTab(kidsUi.tab === "kids" ? "kids" : "travel");
     }
 
     /* ===== 지도 클릭 ===== */
@@ -1504,7 +1817,10 @@
       renderPaintTray();
       renderRegions();
       renderStickers();
+      renderKidPins();
       renderPanel();
+      renderKidsPanel();
+      syncKidDialog();
     }
 
     function commit() {
@@ -1635,6 +1951,7 @@
       clone.setAttribute("height", H);
       clone.querySelector("g").removeAttribute("transform");
       clone.querySelector("g.labels").remove();
+      clone.querySelector("g.kids-layer").remove();
 
       // 화면 확대 상태와 관계없이 전체 지도 + 보기 좋은 스티커 크기로
       const originals = gStickers.selectAll("g.sticker").nodes();
@@ -1729,6 +2046,7 @@
         groups: groupsOf(),
         regions: st.regions,
         stickers: Object.fromEntries(st.stickers.map(s => [s.id, plainSticker(s)])),
+        kids: st.kids || {},
         updatedAt: remote.fs.serverTimestamp()
       };
     }
@@ -1738,7 +2056,8 @@
         title: d.title || DEFAULT_TITLE,
         groups: d.groups || null,
         regions: d.regions || {},
-        stickers: Object.values(d.stickers || {}).sort((a, b) => a.id.localeCompare(b.id))
+        stickers: Object.values(d.stickers || {}).sort((a, b) => a.id.localeCompare(b.id)),
+        kids: d.kids || {}
       };
     }
 
@@ -1967,6 +2286,7 @@
     }
 
     buildTrays();
+    buildKidsControls();
     syncTools();
     render();
     renderShare();
