@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>손글씨 롤링페이퍼</title>
+<meta name="description" content="휴대폰으로 적은 마음을 손글씨·캘리그라피 카드로 그려 드려요">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b3142f">
+<meta property="og:title" content="손글씨 롤링페이퍼">
+<meta property="og:description" content="휴대폰으로 적은 마음을 손글씨·캘리그라피 카드로 그려 드려요">
+<meta property="og:image" content="https://harry-gimsong.github.io/PR/rolling/og.png">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dokdo&family=East+Sea+Dokdo&family=Gaegu&family=Gamja+Flower&family=Hi+Melody&family=Nanum+Brush+Script&family=Nanum+Pen+Script&family=Yeon+Sung&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--red:#b3142f;--deep:#8c0d23;--pink:#ffd9de;--ink:#2a1318;--dim:#7a5a61;--line:#eccfd4;--yel:#ffd34d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;min-height:100%}
+body{background:var(--red);color:#fff;font:16px/1.55 -apple-system,"Apple SD Gothic Neo","Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:12px;padding:10px 18px;background:#fff;color:var(--deep);font-weight:700;cursor:pointer;touch-action:manipulation}
+button.main{background:var(--yel);color:#3b1a00}
+button.ghost{background:rgba(255,255,255,.16);color:#fff}
+button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid #1f6feb;outline-offset:2px;box-shadow:0 0 0 2px #fff}
+.wrap{max-width:1080px;margin:0 auto;padding:calc(24px + env(safe-area-inset-top,0px)) 18px calc(110px + env(safe-area-inset-bottom,0px))}
+h1{font:400 clamp(46px,12vw,72px)/1.02 "Nanum Brush Script",cursive;margin:0}
+h2{font:400 38px/1.1 "Nanum Brush Script",cursive;margin:0}
+p{margin:0}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#home{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+#sample{width:min(100%,400px);margin:0 auto;aspect-ratio:1;transform:rotate(-2deg);box-shadow:0 18px 40px rgba(50,0,10,.45);background:#fbf8ef}
+#sample canvas,.pic canvas{width:100%;height:100%;display:block}
+.panel{background:#fff;color:var(--ink);border-radius:20px;padding:20px;display:grid;gap:14px}
+label,.lab{display:block;font-weight:700;font-size:15px;margin-bottom:6px}
+small,.dim{font-size:14px;color:var(--dim);font-weight:400}
+input[type=text],textarea{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink)}
+textarea{resize:vertical;line-height:1.6}
+@media(min-width:800px){#home{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}#home .panel{grid-column:2}#home .hero{grid-column:1}}
+.hero{display:grid;gap:22px}.hero p{color:#ffe9ec;margin-top:8px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding:4px;margin:0 -4px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+.scroll>*{flex:none}
+#tabs{margin:18px -4px 16px}
+#tabs button{background:rgba(255,255,255,.15);color:#fff;border-radius:99px}
+#tabs button[aria-pressed=true]{background:#fff;color:var(--deep)}
+#wall{columns:2;column-gap:12px}
+@media(min-width:760px){#wall{columns:3;column-gap:20px}}
+#wall button{display:block;width:100%;padding:0;margin:0 0 14px;border-radius:3px;overflow:hidden;break-inside:avoid;box-shadow:0 6px 16px rgba(50,0,10,.4);background:#fbf8ef}
+#wall button:nth-child(odd){transform:rotate(-.8deg)}#wall button:nth-child(3n){transform:rotate(.9deg)}
+#wall img{display:block;width:100%}
+#empty{padding:44px 20px;text-align:center;border:2px dashed rgba(255,255,255,.45);border-radius:20px}
+#empty b{display:block;font:400 40px/1.15 "Nanum Brush Script",cursive;margin-bottom:6px}
+.fab{position:fixed;left:0;right:0;bottom:0;padding:12px 18px calc(14px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,var(--deep) 45%);display:flex;justify-content:center;z-index:2}
+.fab button{width:min(100%,440px);min-height:54px;font-size:18px}
+.note{background:#fff3c9;color:#4d3500;border-radius:12px;padding:12px 14px;font-size:15px;margin-top:14px}
+dialog{border:0;padding:0;color:var(--ink);background:#fff;width:100%;max-width:none;height:100%;max-height:none;margin:0}
+dialog::backdrop{background:rgba(40,0,10,.65)}
+dialog.small{width:min(100% - 32px,440px);height:fit-content;max-height:88%;margin:auto;border-radius:20px;padding:20px}
+dialog.small>form,dialog.small>div{display:grid;gap:14px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px}
+.bar b{font-size:17px;text-align:center}
+.bar button{background:none;padding:10px;color:var(--deep)}
+#write{overflow:hidden}
+#write[open]{display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+#prev{background:var(--red);height:min(36svh,400px);display:grid;place-items:center;padding:12px;cursor:zoom-in;border-radius:0;width:100%}
+#prev canvas{max-width:100%;max-height:calc(min(36svh,400px) - 24px);display:block;box-shadow:0 6px 18px rgba(50,0,10,.45)}
+.form{overflow-y:auto;overscroll-behavior:contain;padding:16px 16px calc(32px + env(safe-area-inset-bottom,0px));display:grid;gap:18px;align-content:start;grid-template-columns:minmax(0,1fr)}
+@media(min-width:800px){#write[open]{grid-template:auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr)}#write .bar{grid-column:1/3}#prev{height:100%}#prev canvas{max-height:calc(100vh - 110px)}}
+.pick button{background:#fff;border:1.5px solid var(--line);color:var(--ink);font-weight:400;padding:8px 14px}
+.pick button[aria-pressed=true]{border-color:var(--red);background:#fff0f2;box-shadow:inset 0 0 0 1.5px var(--red);color:var(--deep);font-weight:700}
+#fonts button{text-align:center;line-height:1.2;min-width:96px}
+#fonts span{display:block;font-size:26px;font-weight:400;white-space:nowrap}
+#fonts small{display:block;color:inherit}
+.dot{display:inline-block;width:20px;height:20px;border-radius:50%;border:1px solid rgba(0,0,0,.25);vertical-align:-4px;margin-right:7px}
+#words{flex-wrap:wrap;display:flex;gap:8px}
+#view{background:#3c0711;color:#fff;overflow:hidden}
+#view[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+#view .bar button{color:#fff}
+.pic{display:grid;place-items:center;overflow:auto;padding:0 12px}
+.pic img{max-width:100%;max-height:100%;display:block;-webkit-touch-callout:default}
+#view.tall .pic img{max-height:none}
+.acts{padding:12px 14px calc(16px + env(safe-area-inset-bottom,0px));display:grid;gap:10px;justify-items:center}
+.acts .row{justify-content:center}
+.acts p{font-size:14px;color:var(--pink);text-align:center}
+#qr{background:#fff;padding:0;max-width:320px;width:100%;margin:0 auto}#qr svg{display:block;width:100%;height:auto}
+#toast{position:fixed;left:50%;bottom:calc(92px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:#2a1318;color:#fff;padding:12px 18px;border-radius:12px;width:max-content;max-width:calc(100% - 32px);z-index:9;margin:0;border:0;inset-block-start:auto;inset-inline-end:auto}
+#names .row{flex-wrap:nowrap;margin-bottom:8px}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="home" hidden>
+    <div class="hero">
+      <div><h1>손글씨 롤링페이퍼</h1><p>휴대폰으로 적으면 손글씨·캘리그라피 카드가 됩니다.</p></div>
+      <div id="sample" role="img" aria-label="예시 카드: 올 한 해 정말 고마웠어요"></div>
+    </div>
+    <form class="panel" id="make">
+      <div><label for="mkTitle">롤링페이퍼 이름</label><input type="text" id="mkTitle" maxlength="30" value="우리 팀 롤링페이퍼" required></div>
+      <div><label for="mkNames">받는 사람</label><textarea id="mkNames" rows="3" maxlength="600" placeholder="김하나, 이두리, 박세찬" required></textarea><small>쉼표나 줄바꿈으로 나눠 주세요. 한 사람마다 롤링페이퍼가 하나씩 생겨요.</small></div>
+      <button class="main" id="mkGo">롤링페이퍼 만들기</button>
+      <button type="button" id="solo" style="background:#fff0f2">혼자 카드 한 장만 만들기</button>
+      <div id="recent"></div>
+      <div id="mkErr" class="note" role="alert" hidden></div>
+    </form>
+  </section>
+
+  <section id="room" hidden>
+    <h1 id="title"></h1>
+    <div class="row" style="margin-top:14px"><button id="invite">팀원 초대</button><button class="ghost" id="poster">한 장으로 모으기</button><button class="ghost" id="manage">이름 고치기</button></div>
+    <div id="status" class="note" role="status" hidden></div>
+    <div class="scroll" id="tabs" role="group" aria-label="받는 사람"></div>
+    <div id="wall"></div>
+    <div id="empty" hidden><b>아직 비어 있어요</b><span>첫 번째 마음을 남겨 주세요.</span></div>
+    <div class="fab"><button class="main" id="compose">쓰기</button></div>
+  </section>
+</main>
+
+<dialog id="write" aria-label="카드 쓰기">
+  <div class="bar"><button id="wClose">닫기</button><b id="wTo"></b><button id="wSave">붙이기</button></div>
+  <button id="prev" aria-label="카드 크게 보기"></button>
+  <div class="form">
+    <div id="toBox"><label for="toName">받는 사람</label><input type="text" id="toName" maxlength="12" placeholder="비워 두어도 돼요"></div>
+    <div><label for="text">하고 싶은 말 <small id="count"></small></label><textarea id="text" rows="4" maxlength="300" placeholder="올 한 해 정말 고마웠어요"></textarea></div>
+    <div><label for="from">보내는 사람</label><input type="text" id="from" maxlength="12" placeholder="비워 두면 익명으로 붙어요"></div>
+    <div class="row"><button type="button" class="main" id="shuffle">어울리게 골라 줘</button><button type="button" id="again" style="background:#fff0f2">글씨 다시 쓰기</button></div>
+    <div><span class="lab">글씨</span><div class="scroll pick" id="fonts"></div></div>
+    <div><span class="lab">크게 강조할 단어 <small>눌러서 고르세요</small></span><div class="pick" id="words"></div></div>
+    <div><span class="lab">종이</span><div class="scroll pick" id="papers"></div></div>
+    <div><span class="lab">글씨 색</span><div class="scroll pick" id="inks"></div></div>
+    <div><span class="lab">그림</span><div class="scroll pick" id="decos"></div></div>
+    <div><span class="lab">정렬</span><div class="scroll pick" id="aligns"></div></div>
+  </div>
+</dialog>
+
+<dialog id="view" aria-label="카드 크게 보기">
+  <div class="bar"><button id="vPrev">이전</button><b id="vCap"></b><button id="vNext">다음</button></div>
+  <div class="pic" id="vPic"></div>
+  <div class="acts">
+    <div class="row"><button class="main" id="vShare">저장·공유</button><button id="vDown">파일로 받기</button><button class="ghost" id="vEdit">고치기</button><button class="ghost" id="vDel">지우기</button><button class="ghost" id="vClose">닫기</button></div>
+    <p>그림을 길게 눌러 사진에 저장할 수도 있어요.</p>
+    <button class="ghost" id="kakao" hidden>저장이 안 되면 다른 브라우저로 열기</button>
+  </div>
+</dialog>
+
+<dialog id="share" class="small" aria-label="팀원 초대"><div>
+  <h2>팀원 초대</h2><div id="qr" role="img" aria-label="초대 QR 코드"></div>
+  <p class="dim">휴대폰 카메라로 비추거나 링크를 보내 주세요. 링크가 있으면 누구나 보고 쓸 수 있으니 팀 안에서만 나눠 주세요.</p>
+  <input type="text" id="link" readonly aria-label="초대 링크">
+  <div class="row"><button class="main" id="sGo">링크 보내기</button><button id="sCopy" style="background:#fff0f2">링크 복사</button><button data-close style="background:#fff0f2">닫기</button></div>
+</div></dialog>
+
+<dialog id="edit" class="small" aria-label="이름 고치기"><form id="editForm">
+  <h2>이름 고치기</h2>
+  <div><label for="eTitle">롤링페이퍼 이름</label><input type="text" id="eTitle" maxlength="30" required></div>
+  <div><span class="lab">받는 사람</span><div id="names"></div><button type="button" id="addName" style="background:#fff0f2">사람 추가</button></div>
+  <p class="dim">이름을 비우면 빠집니다. 이미 카드를 받은 사람은 뺄 수 없어요.</p>
+  <div class="row"><button class="main">저장</button><button type="button" data-close style="background:#fff0f2">닫기</button></div>
+</form></dialog>
+
+<dialog id="ask" class="small" aria-label="카드 지우기"><div>
+  <h2>이 카드를 지울까요?</h2><p>지우면 되돌릴 수 없어요.</p><div class="row"><button class="main" id="askYes">지우기</button><button data-close style="background:#fff0f2">그대로 두기</button></div>
+</div></dialog>
+<div id="toast" role="status" hidden></div>
+
+<script src="lib/qrcode.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
